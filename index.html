@@ -1,59 +1,106 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827">
 <title>Тренажёр ЕГЭ — профильная математика</title>
 <style>
-:root{color-scheme:dark;--bg:#0b1220;--panel:#142137;--muted:#aab8cd;--line:#2b3b55;--accent:#a9cbff;--green:#9ad9b0}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0%,#20365a 0,transparent 42%),var(--bg);color:#f4f7fc;font:16px/1.6 system-ui,-apple-system,Segoe UI,sans-serif}
-main{width:min(980px,calc(100% - 32px));margin:auto;padding:30px 0 64px}header{display:flex;align-items:center;gap:12px;margin-bottom:44px}
-.logo{width:48px;height:48px;border-radius:15px;background:#27466f;display:grid;place-items:center;font-weight:800;color:#cfe2ff}
-.muted{color:var(--muted)}.eyebrow{color:var(--accent);font-size:13px;letter-spacing:.13em;text-transform:uppercase;font-weight:800}
-h1{font-size:clamp(34px,6vw,58px);line-height:1.04;letter-spacing:-.04em;margin:12px 0 18px;max-width:780px}
-h2{font-size:23px;margin:0 0 8px}h3{font-size:18px;margin:0 0 5px}.lead{font-size:18px;color:var(--muted);max-width:720px}
-.panel{background:linear-gradient(145deg,#182841,#111c2e);border:1px solid var(--line);border-radius:20px;padding:22px;margin-top:18px}
-.actions{display:flex;flex-wrap:wrap;gap:12px;margin:25px 0 35px}
-.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;padding:13px 18px;border-radius:12px;font-weight:750}
-.primary{background:var(--accent);color:#10203a}.secondary{border:1px solid var(--line);color:#eaf1ff}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:18px}
-.tile{border:1px solid var(--line);border-radius:14px;padding:16px;background:#101b2c}.tile p{margin:5px 0 0;color:var(--muted);font-size:14px}
-.tag{display:inline-block;border:1px solid #456184;border-radius:999px;padding:3px 9px;color:#cfe2ff;font-size:12px;margin-bottom:10px}
-.note{border-left:3px solid var(--green);padding:3px 0 3px 14px;margin-top:15px;color:#d9e7dc}
-a{color:var(--accent)}footer{color:#8795aa;font-size:13px;margin-top:30px}
-@media(max-width:600px){main{padding-top:22px}.panel{padding:18px}header{margin-bottom:34px}}
-</style></head>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#142137;--panel2:#101b2c;--muted:#aab8cd;--line:#2b3b55;--accent:#a9cbff;--green:#9ad9b0;--red:#ffb3b3}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0%,#20365a 0,transparent 42%),var(--bg);color:#f4f7fc;font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
+main{width:min(1120px,calc(100% - 32px));margin:auto;padding:24px 0 64px}a{color:var(--accent)}button,input{font:inherit}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:32px}.brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border-radius:14px;background:#27466f;display:grid;place-items:center;font-weight:850;color:#cfe2ff}.muted{color:var(--muted)}
+.eyebrow{color:var(--accent);font-size:12px;letter-spacing:.13em;text-transform:uppercase;font-weight:800}h1{font-size:clamp(34px,6vw,56px);line-height:1.04;letter-spacing:-.04em;margin:10px 0 14px}h2{font-size:23px;margin:0 0 8px}h3{font-size:17px;margin:0 0 5px}
+.lead{font-size:18px;color:var(--muted);max-width:760px}.hero{padding:24px 0 28px}.actions{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border:0;padding:12px 17px;border-radius:12px;font-weight:750;cursor:pointer}.primary{background:var(--accent);color:#10203a}.secondary{border:1px solid var(--line);color:#eaf1ff;background:transparent}.small{padding:8px 12px;font-size:14px}
+.panel{background:linear-gradient(145deg,#182841,#111c2e);border:1px solid var(--line);border-radius:18px;padding:20px;margin-top:16px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}.stat{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px}.stat strong{display:block;font-size:26px}.stat span{font-size:13px;color:var(--muted)}
+.progress{height:9px;background:#263750;border-radius:20px;overflow:hidden;margin:12px 0}.progress>i{display:block;height:100%;width:0;background:var(--green);border-radius:20px;transition:width .2s}
+.toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:18px 0}.toolbar input{background:#0d192a;border:1px solid var(--line);border-radius:10px;color:white;padding:10px 12px;min-width:220px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:16px}.task{border:1px solid var(--line);border-radius:14px;padding:15px;background:#101b2c;display:flex;flex-direction:column;gap:9px;min-height:145px}.task-top{display:flex;justify-content:space-between;gap:8px;align-items:center}.num{font-size:13px;color:#cfe2ff;border:1px solid #456184;border-radius:999px;padding:3px 9px}.task p{margin:0;color:var(--muted);font-size:14px}.task label{display:flex;gap:9px;align-items:center;font-size:14px;margin-top:auto}.task input{accent-color:#9ad9b0;width:17px;height:17px}
+.tag{display:inline-block;border:1px solid #456184;border-radius:999px;padding:3px 9px;color:#cfe2ff;font-size:12px}.notice{border-left:3px solid var(--green);padding:4px 0 4px 14px;color:#d9e7dc;margin-top:12px}.empty{display:none;color:var(--muted);padding:20px;text-align:center}
+footer{color:#8795aa;font-size:13px;margin-top:28px}.mobile-link{display:none}
+@media(max-width:620px){main{padding-top:16px}.stats{grid-template-columns:repeat(3,1fr)}.stat{padding:10px}.stat strong{font-size:22px}.panel{padding:16px}header{align-items:flex-start}.mobile-link{display:inline-flex}.desktop-link{display:none}}
+</style>
+</head>
 <body><main>
-<header><div class="logo">ЕГЭ</div><div><strong>Тренажёр ЕГЭ</strong><div class="muted" style="font-size:13px">Подготовка по материалам ФИПИ</div></div></header>
-<div class="eyebrow">Первый предмет · профильная математика</div>
-<h1>Начинаем подготовку к профильному ЕГЭ</h1>
-<p class="lead">Здесь будет собираться твоя практика: задания из открытого банка ФИПИ, проверенные ответы и пошаговые разборы. Мы не добавляем придуманные задачи под видом официальных.</p>
-<div class="actions">
-<a class="btn primary" href="https://ege.fipi.ru/bank/index.php?proj=AC437B34557F88EA4115D2F374B0A07B" target="_blank" rel="noopener">Открыть банк ФИПИ · профиль ↗</a>
-<a class="btn secondary" href="https://fipi.ru/ege/otkrytyy-bank-zadaniy-ege" target="_blank" rel="noopener">Страница банка на ФИПИ ↗</a>
-</div>
-<section class="panel">
-<span class="tag">Профильная математика</span>
-<h2>План тренировки</h2>
-<p class="muted">Экзамен включает задания с кратким и развёрнутым ответом. Разбирать их будем по одному: условие → самостоятельное решение → проверка → объяснение.</p>
-<div class="grid">
-<div class="tile"><h3>Часть 1</h3><p>Краткий ответ. Проверка числового или текстового результата.</p></div>
-<div class="tile"><h3>Часть 2</h3><p>Развёрнутое решение. Важны ход рассуждений и обоснование.</p></div>
-<div class="tile"><h3>Разбор ошибок</h3><p>После проверки — объяснение, где возникла ошибка и как решить верно.</p></div>
-</div>
+<header>
+ <div class="brand"><div class="logo">ЕГЭ</div><div><strong>Тренажёр ЕГЭ</strong><div class="muted" style="font-size:13px">Личный кабинет подготовки</div></div></div>
+ <a class="btn secondary small desktop-link" href="https://ege.fipi.ru/bank/index.php?proj=AC437B34557F88EA4115D2F374B0A07B" target="_blank" rel="noopener">Банк ФИПИ ↗</a>
+</header>
+<section class="hero">
+ <div class="eyebrow">Предмет · профильная математика</div>
+ <h1>Твой план подготовки</h1>
+ <p class="lead">Отмечай освоенные номера, следи за прогрессом и переходи к оригинальным заданиям в официальном открытом банке ФИПИ. Отметки сохраняются на этом устройстве.</p>
+ <div class="actions">
+  <a class="btn primary" href="https://ege.fipi.ru/bank/index.php?proj=AC437B34557F88EA4115D2F374B0A07B" target="_blank" rel="noopener">Решать задания в ФИПИ ↗</a>
+  <a class="btn secondary" href="https://fipi.ru/ege/demoversii-specifikacii-kodifikatory" target="_blank" rel="noopener">Кодификатор и демоверсия ↗</a>
+ </div>
+ <div class="stats">
+  <div class="stat"><strong id="doneCount">0</strong><span>номеров освоено</span></div>
+  <div class="stat"><strong>19</strong><span>номеров в экзамене</span></div>
+  <div class="stat"><strong id="percent">0%</strong><span>общий прогресс</span></div>
+ </div>
+ <div class="progress" aria-label="Прогресс подготовки"><i id="progressBar"></i></div>
 </section>
 <section class="panel">
-<h2>Статус наполнения</h2>
-<p class="muted">Подключение интерфейса начато. Задания и эталонные ответы ещё не импортированы в тренажёр: официальный банк ФИПИ не предоставляет на своей странице готовый открытый каталог решений и подробных объяснений.</p>
-<div class="note">Пока для решения используем прямой переход в официальный банк. В тренажёр будем добавлять только задания, для которых отдельно сверены источник, ответ и математическое объяснение.</div>
+ <div class="toolbar"><div><h2>План по номерам ЕГЭ</h2><div class="muted">Отмечай номер после того, как научишься решать его самостоятельно.</div></div><input id="search" type="search" placeholder="Найти тему или номер…" aria-label="Поиск по темам"></div>
+ <div class="grid" id="taskGrid">
+  <article class="task" data-search="1 планиметрия геометрия треугольники окружности"><div class="task-top"><span class="num">Задание №1</span><span class="tag">Геометрия</span></div><h3>Планиметрия</h3><p>Треугольники, четырёхугольники, окружности, площади.</p><label><input type="checkbox" data-task="1"> Освоено</label></article>
+  <article class="task" data-search="2 векторы координаты"><div class="task-top"><span class="num">Задание №2</span><span class="tag">Геометрия</span></div><h3>Векторы</h3><p>Координаты вектора, длина, скалярное произведение.</p><label><input type="checkbox" data-task="2"> Освоено</label></article>
+  <article class="task" data-search="3 стереометрия пространственная геометрия"><div class="task-top"><span class="num">Задание №3</span><span class="tag">Геометрия</span></div><h3>Стереометрия</h3><p>Пространственные фигуры, углы, расстояния.</p><label><input type="checkbox" data-task="3"> Освоено</label></article>
+  <article class="task" data-search="4 вероятность"><div class="task-top"><span class="num">Задание №4</span><span class="tag">Вероятность</span></div><h3>Теория вероятностей</h3><p>Классическая вероятность и простые события.</p><label><input type="checkbox" data-task="4"> Освоено</label></article>
+  <article class="task" data-search="5 вероятность статистика"><div class="task-top"><span class="num">Задание №5</span><span class="tag">Вероятность</span></div><h3>Вероятность и статистика</h3><p>События, таблицы и диаграммы.</p><label><input type="checkbox" data-task="5"> Освоено</label></article>
+  <article class="task" data-search="6 уравнения показательные логарифмические тригонометрические"><div class="task-top"><span class="num">Задание №6</span><span class="tag">Алгебра</span></div><h3>Уравнения</h3><p>Показательные, логарифмические и тригонометрические выражения.</p><label><input type="checkbox" data-task="6"> Освоено</label></article>
+  <article class="task" data-search="7 вычисления преобразования выражения"><div class="task-top"><span class="num">Задание №7</span><span class="tag">Алгебра</span></div><h3>Вычисления и преобразования</h3><p>Степени, корни, логарифмы и тригонометрия.</p><label><input type="checkbox" data-task="7"> Освоено</label></article>
+  <article class="task" data-search="8 производная график"><div class="task-top"><span class="num">Задание №8</span><span class="tag">Анализ</span></div><h3>Производная и графики</h3><p>Чтение графика функции и производной.</p><label><input type="checkbox" data-task="8"> Освоено</label></article>
+  <article class="task" data-search="9 прикладная задача проценты единицы"><div class="task-top"><span class="num">Задание №9</span><span class="tag">Практика</span></div><h3>Прикладная задача</h3><p>Работа с величинами, формулами и единицами измерения.</p><label><input type="checkbox" data-task="9"> Освоено</label></article>
+  <article class="task" data-search="10 текстовая задача движение работа проценты"><div class="task-top"><span class="num">Задание №10</span><span class="tag">Практика</span></div><h3>Текстовая задача</h3><p>Движение, совместная работа и смеси.</p><label><input type="checkbox" data-task="10"> Освоено</label></article>
+  <article class="task" data-search="11 анализ графика функция"><div class="task-top"><span class="num">Задание №11</span><span class="tag">Функции</span></div><h3>Анализ графика</h3><p>Свойства функции по её графику.</p><label><input type="checkbox" data-task="11"> Освоено</label></article>
+  <article class="task" data-search="12 наибольшее наименьшее значение экстремум"><div class="task-top"><span class="num">Задание №12</span><span class="tag">Функции</span></div><h3>Экстремумы</h3><p>Наибольшее и наименьшее значения функции.</p><label><input type="checkbox" data-task="12"> Освоено</label></article>
+  <article class="task" data-search="13 уравнения сложные"><div class="task-top"><span class="num">Задание №13</span><span class="tag">Алгебра</span></div><h3>Уравнения</h3><p>Решение уравнений с обоснованием и отбором корней.</p><label><input type="checkbox" data-task="13"> Освоено</label></article>
+  <article class="task" data-search="14 стереометрия доказательство"><div class="task-top"><span class="num">Задание №14</span><span class="tag">Геометрия</span></div><h3>Стереометрия</h3><p>Задачи с развёрнутым решением.</p><label><input type="checkbox" data-task="14"> Освоено</label></article>
+  <article class="task" data-search="15 неравенства логарифмические показательные"><div class="task-top"><span class="num">Задание №15</span><span class="tag">Алгебра</span></div><h3>Неравенства</h3><p>Показательные, логарифмические и смешанные неравенства.</p><label><input type="checkbox" data-task="15"> Освоено</label></article>
+  <article class="task" data-search="16 финансовая задача кредит вклад проценты"><div class="task-top"><span class="num">Задание №16</span><span class="tag">Финансы</span></div><h3>Финансовая задача</h3><p>Кредиты, вклады, платежи и проценты.</p><label><input type="checkbox" data-task="16"> Освоено</label></article>
+  <article class="task" data-search="17 планиметрия доказательство"><div class="task-top"><span class="num">Задание №17</span><span class="tag">Геометрия</span></div><h3>Планиметрия</h3><p>Геометрическая задача с полным обоснованием.</p><label><input type="checkbox" data-task="17"> Освоено</label></article>
+  <article class="task" data-search="18 параметр уравнение"><div class="task-top"><span class="num">Задание №18</span><span class="tag">Сложная алгебра</span></div><h3>Задача с параметром</h3><p>Исследование количества и расположения решений.</p><label><input type="checkbox" data-task="18"> Освоено</label></article>
+  <article class="task" data-search="19 числа последовательности логика"><div class="task-top"><span class="num">Задание №19</span><span class="tag">Логика</span></div><h3>Числа и логика</h3><p>Нестандартные задачи и доказательные рассуждения.</p><label><input type="checkbox" data-task="19"> Освоено</label></article>
+ </div>
+ <div class="empty" id="empty">По этому запросу ничего не найдено.</div>
+ <div class="actions"><button class="btn secondary small" id="reset">Сбросить отметки</button><span class="muted" id="saveState" aria-live="polite">Прогресс сохраняется автоматически на этом устройстве.</span></div>
 </section>
 <section class="panel">
-<h2>Как устроена проверка</h2>
-<ol class="muted">
-<li>Условие и номер задания сверяются с открытым банком ФИПИ.</li>
-<li>Краткий ответ независимо пересчитывается.</li>
-<li>Пошаговое решение проверяется на математическую корректность.</li>
-<li>Только после проверки задание попадает в тренировочную подборку.</li>
-</ol>
+ <h2>Как заниматься эффективно</h2>
+ <ol class="muted">
+  <li>Выбери один номер и реши несколько задач без подсказок.</li>
+  <li>Сверь результат с проверкой в официальном банке, если для задания доступен краткий ответ.</li>
+  <li>Для заданий второй части записывай полное решение и сверяй обоснование с критериями ФИПИ.</li>
+  <li>Отмечай номер освоенным только после самостоятельного решения разных вариантов.</li>
+ </ol>
+ <div class="notice">Это планировщик подготовки, а не копия сайта ФИПИ. Встроенный каталог заданий и подробные авторские разборы пока не подключены; переход к оригинальным условиям ведёт на официальный ресурс.</div>
 </section>
-<footer>Учебный проект, не является сайтом ФИПИ. Официальный источник заданий: <a href="https://ege.fipi.ru/bank/" target="_blank" rel="noopener">ege.fipi.ru/bank</a>.</footer>
-</main></body></html>
+<footer>Учебный проект, не является сайтом ФИПИ. Источники: <a href="https://ege.fipi.ru/bank/" target="_blank" rel="noopener">Открытый банк ФИПИ</a> · <a href="https://fipi.ru/ege/demoversii-specifikacii-kodifikatory" target="_blank" rel="noopener">демоверсии и кодификаторы</a>.</footer>
+</main>
+<script>
+(function(){
+ const KEY='fipi-profile-math-progress-v1';
+ const checks=[...document.querySelectorAll('[data-task]')];
+ const done=document.getElementById('doneCount'),pct=document.getElementById('percent'),bar=document.getElementById('progressBar'),state=document.getElementById('saveState');
+ function read(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return {}}}
+ function update(save){
+  const count=checks.filter(x=>x.checked).length,percent=Math.round(count/checks.length*100);
+  done.textContent=count;pct.textContent=percent+'%';bar.style.width=percent+'%';
+  if(save){const value={};checks.forEach(x=>{if(x.checked)value[x.dataset.task]=true});try{localStorage.setItem(KEY,JSON.stringify(value));state.textContent='Сохранено на этом устройстве.'}catch(e){state.textContent='Не удалось сохранить прогресс в браузере.'}}
+ }
+ const saved=read();checks.forEach(x=>{x.checked=!!saved[x.dataset.task];x.addEventListener('change',()=>update(true))});update(false);
+ document.getElementById('search').addEventListener('input',e=>{
+  const q=e.target.value.trim().toLocaleLowerCase('ru');let visible=0;
+  document.querySelectorAll('.task').forEach(card=>{const match=!q||card.dataset.search.includes(q);card.style.display=match?'flex':'none';if(match)visible++});
+  document.getElementById('empty').style.display=visible?'none':'block';
+ });
+ document.getElementById('reset').addEventListener('click',()=>{
+  if(!confirm('Сбросить все отметки о прогрессе?'))return;
+  checks.forEach(x=>x.checked=false);update(true);
+ });
+})();
+</script>
+</body></html>
