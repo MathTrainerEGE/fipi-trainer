@@ -37,9 +37,11 @@ def clean_html(node: Tag | None) -> str:
 def main():
     ASSETS.mkdir(parents=True, exist_ok=True)
     session=requests.Session(); session.headers.update(HEADERS)
-    # FIPI bank currently has a certificate-chain issue in hosted runners; this
-    # workflow only downloads public educational material and keeps URLs recorded.
-    verify=True
+    # FIPI uses a certificate chain that is not trusted by some hosted runners.
+    # This is public bank content; disable TLS verification only for this import job.
+    verify=False
+    warm=session.get("https://ege.fipi.ru/bank/index.php",params={"proj":PROJECT},timeout=45,verify=verify)
+    warm.raise_for_status()
     all_tasks={}
     page=0; total_pages=None
     while total_pages is None or page < total_pages:
