@@ -1,10 +1,10 @@
-name: Import official FIPI task bank
+name: Import KOWALT FIPI task bank
 
 on:
   workflow_dispatch:
   push:
     paths:
-      - 'scripts/build-fipi-bank.py'
+      - 'scripts/import-kowalt-bank.py'
       - '.github/workflows/import-fipi-bank.yml'
 
 permissions:
@@ -12,8 +12,9 @@ permissions:
 
 jobs:
   import-bank:
+    if: github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 180
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -23,16 +24,16 @@ jobs:
           python-version: "3.12"
       - name: Install parser dependencies
         run: python -m pip install requests beautifulsoup4
-      - name: Download tasks and original illustrations from FIPI
-        run: python scripts/build-fipi-bank.py
-      - name: Commit imported bank
+      - name: Import task statements, answers and source figures from KOWALT
+        run: python scripts/import-kowalt-bank.py
+      - name: Commit imported bank and local figures
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/fipi-bank.json assets/fipi
+          git add data/kowalt-bank.json assets/kowalt
           if git diff --cached --quiet; then
             echo "No bank changes."
           else
-            git commit -m "Import official FIPI profile math task bank"
+            git commit -m "Import KOWALT FIPI task bank"
             git push
           fi
