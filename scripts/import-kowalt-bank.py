@@ -130,20 +130,37 @@ def parse_one(item):
             h.decompose()
     condition_html = str(content)
 
-    # Fetch the solution page only to capture a short final answer, never its prose.
+    # Import the task-specific worked solution and final answer from KOWALT.
+    # It is attributed to the source, not presented as an official FIPI explanation.
     solution_link = next((a.get("href") for a in soup.find_all("a", href=True)
                           if "reshenie" in a.get("href", "").lower()), None)
     answer = None
+    solution_html = ""
     solution_url = urljoin(url, solution_link) if solution_link else None
     if solution_url:
         try:
             sol = BeautifulSoup(get(solution_url), "html.parser")
             text = sol.get_text(" ", strip=True)
-            m = re.search(r"Ответ\s*:\s*(.{1,160}?)(?:\s+(?:Ещё задания|Источник|Проект|Задание)\b|$)", text, re.I)
+            m = re.search(r"Ответ\\s*:\\s*(.{1,160}?)(?:\\s+(?:Ещё задания|Источник|Проект|Задание)\\b|$)", text, re.I)
             if m:
                 answer = m.group(1).strip(" .")
+            heading = next((h for h in sol.find_all(["h2", "h3", "h4"])
+                            if h.get_text(" ", strip=True).lower() == "решение"), None)
+            if heading:
+                section = BeautifulSoup("<div class='source-solution'></div>", "html.parser").div
+                for sibling in heading.next_siblings:
+                    if getattr(sibling, "name", None) in ("h2", "h3", "h4") and "ещё задания" in sibling.get_text(" ", strip=True).lower():
+                        break
+                    if getattr(sibling, "name", None) in ("nav", "footer", "script", "style", "form"):
+                        continue
+                    section.append(BeautifulSoup(str(sibling), "html.parser") if getattr(sibling, "name", None) else str(sibling))
+                for node in section.select("script,style,nav,footer,form,button,input,select,textarea"):
+                    node.decompose()
+                solution_html = str(section).strip()
+                if len(BeautifulSoup(solution_html, "html.parser").get_text(" ", strip=True)) < 30:
+                    solution_html = ""
         except Exception as exc:
-            print(f"Answer unavailable for {slug}: {exc}", flush=True)
+            print(f"Solution unavailable for {slug}: {exc}", flush=True)
 
     source_number = re.search(r"№\s*банка\s*ФИПИ\s*([A-Fa-f0-9]+)", soup.get_text(" ", strip=True))
     fipi_id = source_number.group(1) if source_number else slug.upper()
@@ -155,7 +172,7 @@ def parse_one(item):
         "condition_html": condition_html,
         "images": images,
         "answer": answer,
-        "solution_html": "",
+        "solution_html": solution_html,
         "source_url": url,
         "source_name": "KOWALT (условие из открытого банка ФИПИ)",
         "solution_source_url": solution_url,
