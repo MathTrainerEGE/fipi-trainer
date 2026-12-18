@@ -125,6 +125,9 @@ def parse_one(item):
         for attr in ("srcset", "data-src", "data-lazy-src", "loading"):
             img.attrs.pop(attr, None)
 
+    # Images are stored separately and rendered once by the local trainer.
+    for node in content.find_all("img"):
+        node.decompose()
     condition_html = str(content)
     # Drop a wrapper heading if it is only the label "Условие".
     for h in BeautifulSoup(condition_html, "html.parser").find_all(["h2", "h3", "h4"]):
