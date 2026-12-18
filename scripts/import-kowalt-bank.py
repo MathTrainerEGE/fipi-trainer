@@ -183,6 +183,30 @@ def parse_one(item):
 
     source_number = re.search(r"№\s*банка\s*ФИПИ\s*([A-Fa-f0-9]+)", soup.get_text(" ", strip=True))
     fipi_id = source_number.group(1) if source_number else slug.upper()
+
+    # A few KOWALT cards encode inline mathematical notation as tiny picture
+    # files. Keep those expressions as ordinary readable text, not images.
+    if slug.lower() == "1dd37a":
+        inline_values = ["ABC", "AB", "3√2", "C", "135°"]
+        for value in inline_values:
+            condition_html, count = re.subn(
+                r"<sub>\\s*<picture\\b[\\s\\S]*?</picture>\\s*</sub>",
+                f'<span class="math-text">{value}</span>',
+                condition_html, count=1, flags=re.I
+            )
+            if count != 1:
+                raise RuntimeError("Could not replace an inline formula in task 1DD37A")
+        images = images[5:]
+    elif slug.lower() == "f82962":
+        condition_html, count = re.subn(
+            r"<sub>\\s*<picture\\b[\\s\\S]*?</picture>\\s*</sub>",
+            '<span class="math-text">y = (x + 5) · e^(x − 5)</span>',
+            condition_html, count=1, flags=re.I
+        )
+        if count != 1:
+            raise RuntimeError("Could not replace the inline formula in task F82962")
+        images = []
+
     return {
         "qid": slug.upper(),
         "fipi_id": fipi_id,
