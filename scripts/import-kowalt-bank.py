@@ -152,7 +152,7 @@ def parse_one(item):
     condition_html = str(parsed_condition)
     # KOWALT occasionally serializes a combining accent as U+FFFD inside MathML.
     if slug.lower() == "697ac9":
-        condition_html = re.sub(r"бо<math\b[^>]*>[\s\S]*?<mi>�</mi>[\s\S]*?</math>ьшую", "бо́льшую", condition_html, flags=re.I)
+        condition_html = re.sub(r"бо<math\b[^>]*>[\s\S]*?<mi>�</mi>[\s\S]*?</math>ьшую", "большую", condition_html, flags=re.I)
     if "�" in condition_html:
         print(f"Warning: replacement character remains in condition {slug}; inspect source before publishing", flush=True)
 
