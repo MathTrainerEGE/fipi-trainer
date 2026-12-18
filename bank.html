@@ -35,11 +35,10 @@
    const title=document.createElement('h2');title.textContent=(t.task_numbers&&t.task_numbers.length?'Задание №'+t.task_numbers.join(', ')+' · ':'Задание банка · ')+t.qid;article.appendChild(title);
    const condition=document.createElement('div');condition.className='condition';let conditionHtml=t.condition_html||'<p>Условие не удалось прочитать.</p>';conditionHtml=conditionHtml.replace(/^\s*<article\b[^>]*>/i,'').replace(/<\/article>\s*$/i,'');condition.innerHTML=conditionHtml;
    condition.querySelectorAll('.task__head,.verification,.task__solve,.task__tools,.task__done,.task__report').forEach(node=>node.remove());
-   const inlineImageIndexes=new Set();
-   const pictures=[...condition.querySelectorAll('picture')];
-   pictures.forEach((picture,index)=>{const paragraph=picture.closest('p');const inline=!!(paragraph&&paragraph.textContent.replace(/\s+/g,'').length);if(inline&&(t.images||[])[index]){const img=document.createElement('img');img.className='inline-math';img.loading='lazy';img.src=t.images[index].src;img.alt='Математическое обозначение';picture.replaceWith(img);inlineImageIndexes.add(index);}});
+   // Inline formulas are text/MathML, never rasterized as mini-images.
+   condition.querySelectorAll('picture').forEach(node=>node.remove());
    article.appendChild(condition);
-   (t.images||[]).forEach((pic,index)=>{if(inlineImageIndexes.has(index))return;const img=document.createElement('img');img.className='figure';img.loading='lazy';img.src=pic.src;img.alt='Иллюстрация к заданию';article.appendChild(img);});
+   (t.images||[]).forEach(pic=>{const img=document.createElement('img');img.className='figure';img.loading='lazy';img.src=pic.src;img.alt='Иллюстрация к заданию';article.appendChild(img);});
    const answerBox=document.createElement('div');answerBox.className='answer-check';
    const answerInput=document.createElement('input');answerInput.type='text';answerInput.inputMode='decimal';answerInput.autocomplete='off';answerInput.placeholder='Введите ответ';answerInput.setAttribute('aria-label','Ваш ответ');
    const checkButton=document.createElement('button');checkButton.type='button';checkButton.textContent='Проверить';
