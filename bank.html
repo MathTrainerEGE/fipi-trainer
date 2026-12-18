@@ -41,7 +41,7 @@
   filtered.forEach((t,i)=>{
    const article=document.createElement('article');article.className='task';article.dataset.qid=t.qid||'';
    const title=document.createElement('h2');title.textContent=(t.task_numbers&&t.task_numbers.length?'Задание №'+t.task_numbers.join(', ')+' · ':'Задание банка · ')+t.qid;article.appendChild(title);
-   const condition=document.createElement('div');condition.className='condition';let conditionHtml=String(t.condition_html||'').trim();conditionHtml=conditionHtml.replace(/^\s*<article\b[^>]*>/i,'').replace(/<\/article>\s*$/i,'');condition.innerHTML=conditionHtml;
+   const condition=document.createElement('div');condition.className='condition';let conditionHtml=String(t.condition_html||'').trim();conditionHtml=conditionHtml.replace(/^\s*<article\b[^>]*>/i,'').replace(/<\/article>\s*$/i,'');if(String(t.qid||'').toUpperCase()==='697AC9')conditionHtml=conditionHtml.replace(/бо<math\b[^>]*>[\s\S]*?<mi>�<\/mi>[\s\S]*?<\/math>ьшую/i,'бо́льшую');condition.innerHTML=conditionHtml;
    // Re-typeset source MathML consistently (especially on iOS Safari), avoiding
    // overlapping glyphs and broken inline formula layout.
    if(window.MathJax?.startup?.promise){window.MathJax.startup.promise.then(()=>window.MathJax.typesetPromise([condition])).catch(()=>{});}
