@@ -53,5 +53,41 @@
         "alt": ""
       }
     ]
+  },
+  "492E2A": {
+    "condition_html": "<article class=\"task\" data-answer=\"25\" data-slot=\"11\" data-url=\"/matematika-profil/problem/492e2a/\" id=\"t-492e2a\"><div class=\"task__head\"><span class=\"task__done\" hidden=\"\">✓ Решено</span></div><div class=\"sheet\"><p>На рисунке изображён график функции вида <math xmlns=\"http://www.w3.org/1998/Math/MathML\"> <semantics> <mrow> <mi>f</mi><mrow><mo>(</mo> <mi>x</mi> <mo>)</mo></mrow><mo>=</mo><msup> <mi>a</mi> <mi>x</mi> </msup> <mo>.</mo> </mrow> </semantics> </math> Найдите<br/>значение <math xmlns=\"http://www.w3.org/1998/Math/MathML\"> <semantics> <mrow> <mi>f</mi><mrow><mo>(</mo> <mn>2</mn> <mo>)</mo></mrow><mo>.</mo> </mrow> </semantics> </math></p><p align=\"center\"><picture><source srcset=\"/img/6096bc245afe9dcb41179e05429a8333-1.webp\" type=\"image/webp\"/></picture></p><p><span> </span></p></div><p class=\"verification\">Ответ принят банком ФИПИ · Объяснение подготовлено отдельно</p><p class=\"task__solve\"><a href=\"/matematika-profil/problem/492e2a/reshenie/\">Решение и ответ →</a></p><p class=\"task__tools\"><a aria-label=\"Сообщить об ошибке в задании № 492E2A\" class=\"task__report\" href=\"mailto:info@kowalt.ru?subject=%D0%9E%D1%88%D0%B8%D0%B1%D0%BA%D0%B0%20%D0%B2%20%D0%B7%D0%B0%D0%B4%D0%B0%D0%BD%D0%B8%D0%B8%20%E2%84%96%20492E2A&amp;body=%D0%97%D0%B0%D0%B4%D0%B0%D0%BD%D0%B8%D0%B5%3A%20https%3A%2F%2Fege.kowalt.ru%2Fmatematika-profil%2Fproblem%2F492e2a%2F%0A%0A%D0%A7%D1%82%D0%BE%20%D0%BD%D0%B5%20%D1%82%D0%B0%D0%BA%3A%0A\">Сообщить об ошибке</a></p><p class=\"condition-transcription\"><strong>Числовые отметки на графике:</strong> график проходит через точки (0; 1) и (1; 5). Поэтому основание показательной функции a = 5.</p></article>",
+    "images": [
+      {
+        "src": "./assets/kowalt/492e2a-1.png",
+        "alt": "График показательной функции; отметки и координаты дополнительно записаны в тексте условия."
+      }
+    ]
+  },
+  "EC397F": {
+    "condition_html": "<article class=\"task\" data-answer=\"32\" data-slot=\"11\" data-url=\"/matematika-profil/problem/ec397f/\" id=\"t-ec397f\"><div class=\"task__head\"><span class=\"task__done\" hidden=\"\">✓ Решено</span></div><div class=\"sheet\"><p class=\"MsoNormal\"><a name=\"_GoBack\"></a>На рисунке изображён график функции вида <span class=\"mml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mstyle displaystyle=\"true\"><mrow><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><msup><mi>a</mi><mi>x</mi></msup><mo>.</mo></mrow></mstyle></math></span> Найдите значение <span class=\"mml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mstyle displaystyle=\"true\"><mrow><mi>f</mi><mrow><mo>(</mo><mn>5</mn><mo>)</mo></mrow><mo>.</mo></mrow></mstyle></math></span> </p><p align=\"center\" class=\"MsoNormal\"><picture><source srcset=\"/img/3c1eab33336e808c47bf3e6b9f4cd3fe-1.webp\" type=\"image/webp\"/></picture></p></div><p class=\"verification\">Ответ принят банком ФИПИ · Объяснение подготовлено отдельно</p><p class=\"task__solve\"><a href=\"/matematika-profil/problem/ec397f/reshenie/\">Решение и ответ →</a></p><p class=\"task__tools\"><a aria-label=\"Сообщить об ошибке в задании № EC397F\" class=\"task__report\" href=\"mailto:info@kowalt.ru?subject=%D0%9E%D1%88%D0%B8%D0%B1%D0%BA%D0%B0%20%D0%B2%20%D0%B7%D0%B0%D0%B4%D0%B0%D0%BD%D0%B8%D0%B8%20%E2%84%96%20EC397F&amp;body=%D0%97%D0%B0%D0%B4%D0%B0%D0%BD%D0%B8%D0%B5%3A%20https%3A%2F%2Fege.kowalt.ru%2Fmatematika-profil%2Fproblem%2Fec397f%2F%0A%0A%D0%A7%D1%82%D0%BE%20%D0%BD%D0%B5%20%D1%82%D0%B0%D0%BA%3A%0A\">Сообщить об ошибке</a></p><p class=\"condition-transcription\"><strong>Числовые отметки на графике:</strong> график проходит через точки (0; 1) и (1; 2). Поэтому основание показательной функции a = 2.</p></article>",
+    "images": [
+      {
+        "src": "./assets/kowalt/ec397f-1.png",
+        "alt": "График показательной функции; отметки и координаты дополнительно записаны в тексте условия."
+      }
+    ]
+  },
+  "5F9519": {
+    "condition_html": "<article class=\"task\" data-answer=\"20\" data-slot=\"11\" data-url=\"/matematika-profil/problem/5f9519/\" id=\"t-5f9519\"><div class=\"task__head\"><span class=\"task__done\" hidden=\"\">✓ Решено</span></div><div class=\"sheet\"><p>На рисунке изображён график функции вида <math xmlns=\"http://www.w3.org/1998/Math/MathML\"> <semantics> <mrow> <mi>f</mi><mrow><mo>(</mo> <mi>x</mi> <mo>)</mo></mrow><mo>=</mo><mi>a</mi><msqrt> <mi>x</mi> </msqrt> <mo>.</mo> </mrow> </semantics> </math> Найдите значение <math xmlns=\"http://www.w3.org/1998/Math/MathML\"> <semantics> <mrow> <mi>f</mi><mrow><mo>(</mo> <mrow> <mn>25</mn> </mrow> <mo>)</mo></mrow><mo>.</mo> </mrow> </semantics> </math></p><p align=\"center\"><picture><source srcset=\"/img/58bb182a6ab943249240880abfcc195a-1.webp\" type=\"image/webp\"/></picture></p></div><p class=\"verification\">Ответ принят банком ФИПИ · Объяснение подготовлено отдельно</p><p class=\"task__solve\"><a href=\"/matematika-profil/problem/5f9519/reshenie/\">Решение и ответ →</a></p><p class=\"task__tools\"><a aria-label=\"Сообщить об ошибке в задании № 5F9519\" class=\"task__report\" href=\"mailto:info@kowalt.ru?subject=%D0%9E%D1%88%D0%B8%D0%B1%D0%BA%D0%B0%20%D0%B2%20%D0%B7%D0%B0%D0%B4%D0%B0%D0%BD%D0%B8%D0%B8%20%E2%84%96%205F9519&amp;body=%D0%97%D0%B0%D0%B4%D0%B0%D0%BD%D0%B8%D0%B5%3A%20https%3A%2F%2Fege.kowalt.ru%2Fmatematika-profil%2Fproblem%2F5f9519%2F%0A%0A%D0%A7%D1%82%D0%BE%20%D0%BD%D0%B5%20%D1%82%D0%B0%D0%BA%3A%0A\">Сообщить об ошибке</a></p><p class=\"condition-transcription\"><strong>Числовые отметки на графике:</strong> график проходит через точки (1; 4) и (4; 8). Следовательно, a = 4.</p></article>",
+    "images": [
+      {
+        "src": "./assets/kowalt/5f9519-1.png",
+        "alt": "График показательной функции; отметки и координаты дополнительно записаны в тексте условия."
+      }
+    ]
+  },
+  "67A21A": {
+    "condition_html": "<article class=\"task\" data-answer=\"16\" data-slot=\"11\" data-url=\"/matematika-profil/problem/67a21a/\" id=\"t-67a21a\"><div class=\"task__head\"><span class=\"task__done\" hidden=\"\">✓ Решено</span></div><div class=\"sheet\"><p>На рисунке изображён график функции вида <math xmlns=\"http://www.w3.org/1998/Math/MathML\"> <semantics> <mrow> <mi>f</mi><mrow><mo>(</mo> <mi>x</mi> <mo>)</mo></mrow><mo>=</mo><mi>a</mi><msqrt> <mi>x</mi> </msqrt> <mo>.</mo> </mrow> </semantics> </math> Найдите значение <math xmlns=\"http://www.w3.org/1998/Math/MathML\"> <semantics> <mrow> <mi>f</mi><mrow><mo>(</mo> <mrow> <mn>64</mn> </mrow> <mo>)</mo></mrow><mo>.</mo> </mrow> </semantics> </math></p><p align=\"center\"><picture><source srcset=\"/img/5d99366b7b984760a02b87360aefbf00-1.webp\" type=\"image/webp\"/></picture></p></div><p class=\"verification\">Ответ принят банком ФИПИ · Объяснение подготовлено отдельно</p><p class=\"task__solve\"><a href=\"/matematika-profil/problem/67a21a/reshenie/\">Решение и ответ →</a></p><p class=\"task__tools\"><a aria-label=\"Сообщить об ошибке в задании № 67A21A\" class=\"task__report\" href=\"mailto:info@kowalt.ru?subject=%D0%9E%D1%88%D0%B8%D0%B1%D0%BA%D0%B0%20%D0%B2%20%D0%B7%D0%B0%D0%B4%D0%B0%D0%BD%D0%B8%D0%B8%20%E2%84%96%2067A21A&amp;body=%D0%97%D0%B0%D0%B4%D0%B0%D0%BD%D0%B8%D0%B5%3A%20https%3A%2F%2Fege.kowalt.ru%2Fmatematika-profil%2Fproblem%2F67a21a%2F%0A%0A%D0%A7%D1%82%D0%BE%20%D0%BD%D0%B5%20%D1%82%D0%B0%D0%BA%3A%0A\">Сообщить об ошибке</a></p><p class=\"condition-transcription\"><strong>Числовые отметки на графике:</strong> график проходит через точки (1; 2) и (4; 4). Следовательно, a = 2.</p></article>",
+    "images": [
+      {
+        "src": "./assets/kowalt/67a21a-1.png",
+        "alt": "График показательной функции; отметки и координаты дополнительно записаны в тексте условия."
+      }
+    ]
   }
 }
