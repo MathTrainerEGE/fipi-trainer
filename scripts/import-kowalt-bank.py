@@ -124,6 +124,21 @@ def parse_one(item):
     for node in content.find_all("img"):
         node.decompose()
     condition_html = str(content)
+    # Convert legacy KOWALT rasterized inline formula fragments to real text.
+    # These are mathematical tokens, not task illustrations.
+    inline_text = {
+        "1dd37a": ["ABC", "AB", "3√2", "C", "135°"],
+        "f82962": ["y = (x + 5) · e^(x − 5)"],
+    }
+    if slug.lower() in inline_text:
+        parsed_condition = BeautifulSoup(condition_html, "html.parser")
+        pictures = parsed_condition.find_all("picture")
+        for picture, value in zip(pictures, inline_text[slug.lower()]):
+            picture.replace_with(NavigableString(value))
+        condition_html = str(parsed_condition)
+        # Drop rasterized formula fragments from the image list. Remaining
+        # images are genuine diagrams and are displayed below the statement.
+        images = images[len(inline_text[slug.lower()]):]
     # Drop a wrapper heading if it is only the label "Условие".
     for h in BeautifulSoup(condition_html, "html.parser").find_all(["h2", "h3", "h4"]):
         if h.get_text(" ", strip=True).lower() == "условие":
