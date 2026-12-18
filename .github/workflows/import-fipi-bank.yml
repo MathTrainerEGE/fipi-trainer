@@ -1,10 +1,6 @@
 name: Import official FIPI task bank
 
 on:
-  push:
-    paths:
-      - 'scripts/build-fipi-bank.py'
-      - '.github/workflows/import-fipi-bank.yml'
   workflow_dispatch:
 
 permissions:
