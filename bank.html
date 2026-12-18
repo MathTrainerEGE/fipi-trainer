@@ -130,7 +130,8 @@
    article.appendChild(condition);
    (t.images||[]).slice(replacedGlyphCount).forEach(pic=>{const img=document.createElement('img');img.className='figure';img.loading='lazy';img.src=pic.src;img.alt=pic.alt||'Иллюстрация к заданию';img.onerror=()=>{if(!img.dataset.fallback){img.dataset.fallback='1';img.src='https://ege.kowalt.ru'+String(pic.src||'').replace(/^\.\./,'');}else{img.alt='Иллюстрация временно недоступна';img.classList.add('image-error');}};article.appendChild(img);});
    // Interval/set answers (with or without an explicit variable) are not single-number answers.
-   const rawAnswerText=String(t.answer??'').replace(/\$/g,'').trim();
+   const embeddedAnswer=(String(t.condition_html||'').match(/\bdata-answer=["']([^"']+)["']/i)||[])[1];
+   const rawAnswerText=String(t.answer??embeddedAnswer??'').replace(/\$/g,'').trim();
    const isIntervalSetAnswer=/^\s*[a-zа-я]\s*(?:\\in|∈)/i.test(rawAnswerText)
      || /(?:\\cup|∪)/i.test(rawAnswerText)
      || /[([]\s*[^()[\]]+;\s*[^()[\]]+[)\]]/.test(rawAnswerText);
