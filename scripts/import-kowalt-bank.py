@@ -160,7 +160,7 @@ def parse_one(item):
         try:
             sol = BeautifulSoup(get(solution_url), "html.parser")
             text = sol.get_text(" ", strip=True)
-            m = re.search(r"Ответ\\s*:\\s*(.{1,160}?)(?:\\s+(?:Ещё задания|Источник|Проект|Задание)\\b|$)", text, re.I)
+            m = re.search(r"Ответ\s*:\s*(.{1,160}?)(?:\s+(?:Ещё задания|Источник|Проект|Задание)\b|$)", text, re.I)
             if m:
                 answer = m.group(1).strip(" .")
             heading = next((h for h in sol.find_all(["h2", "h3", "h4"])
@@ -190,7 +190,7 @@ def parse_one(item):
         inline_values = ["ABC", "AB", "3√2", "C", "135°"]
         for value in inline_values:
             condition_html, count = re.subn(
-                r"<sub>\\s*<picture\\b[\\s\\S]*?</picture>\\s*</sub>",
+                r"<sub>\s*<picture\b[\s\S]*?</picture>\s*</sub>",
                 f'<span class="math-text">{value}</span>',
                 condition_html, count=1, flags=re.I
             )
@@ -199,7 +199,7 @@ def parse_one(item):
         images = images[5:]
     elif slug.lower() == "f82962":
         condition_html, count = re.subn(
-            r"<sub>\\s*<picture\\b[\\s\\S]*?</picture>\\s*</sub>",
+            r"<sub>\s*<picture\b[\s\S]*?</picture>\s*</sub>",
             '<span class="math-text">y = (x + 5) · e^(x − 5)</span>',
             condition_html, count=1, flags=re.I
         )
