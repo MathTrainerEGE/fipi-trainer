@@ -9,7 +9,7 @@ from bs4 import BeautifulSoup, Tag
 
 PROJECT = "AC437B34557F88EA4115D2F374B0A07B"
 URL = "https://ege.fipi.ru/bank/questions.php"
-BASE = "https://ege.fipi.ru/"
+BASE = "https://ege.fipi.ru/bank/"
 OUT = Path("data/fipi-bank.json")
 ASSETS = Path("assets/fipi")
 THEMES = {
