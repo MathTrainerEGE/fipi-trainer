@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>Открытый банк ФИПИ — задания 1–19</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#142137;--muted:#aab8cd;--line:#2b3b55;--accent:#a9cbff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0%,#20365a 0,transparent 42%),var(--bg);color:#f4f7fc;font:16px/1.6 system-ui,sans-serif}main{width:min(1000px,calc(100% - 28px));margin:auto;padding:24px 0 60px}a{color:var(--accent)}header{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:24px}.btn{display:inline-block;padding:9px 13px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:#eaf1ff}.panel,.task{background:linear-gradient(145deg,#182841,#111c2e);border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0}h1{font-size:clamp(28px,5vw,44px);line-height:1.12;margin:8px 0 12px}.muted{color:var(--muted)}.controls{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:16px}.controls select,.controls input{background:#0b1525;color:white;border:1px solid var(--line);border-radius:9px;padding:10px;font:inherit}.task h2{font-size:18px;margin:0 0 12px}.condition{overflow-wrap:anywhere}.condition img{max-width:100%;height:auto}.task img.figure{display:block;max-width:min(100%,620px);max-height:520px;object-fit:contain;margin:14px auto;border-radius:8px;background:#fff;padding:6px}.meta{font-size:13px;color:var(--muted);margin-top:12px}.empty{padding:24px;text-align:center;color:var(--muted)}.status{margin-top:12px;color:var(--muted)}
+</style></head><body><main>
+<header><a class="btn" href="./index.html">← Главная</a><a class="btn" href="https://ege.fipi.ru/bank/?proj=AC437B34557F88EA4115D2F374B0A07B" target="_blank" rel="noopener">Официальный банк ФИПИ ↗</a></header>
+<div class="muted">ЕГЭ · профильная математика</div><h1>Задания открытого банка ФИПИ</h1>
+<section class="panel"><p>Здесь загружаются условия и оригинальные иллюстрации непосредственно из открытого банка ФИПИ. Выбери номер экзаменационного задания. В отдельных задачах классификация может пересекаться по кодам КЭС; оригинальное условие и рисунки сохраняются.</p>
+<div class="controls"><label for="number">Номер задания</label><select id="number"><option value="all">Все номера</option><option value="1">№1</option><option value="2">№2</option><option value="3">№3</option><option value="4">№4</option><option value="5">№5</option><option value="6">№6</option><option value="7">№7</option><option value="8">№8</option><option value="9">№9</option><option value="10">№10</option><option value="11">№11</option><option value="12">№12</option><option value="13">№13</option><option value="14">№14</option><option value="15">№15</option><option value="16">№16</option><option value="17">№17</option><option value="18">№18</option><option value="19">№19</option></select><input id="search" type="search" placeholder="Поиск по условию или коду"><strong id="count">Загрузка…</strong></div>
+<div class="status" id="status" aria-live="polite">Загружаю выгрузку официального банка…</div></section>
+<div id="tasks"></div>
+<script>
+(async function(){
+ const list=document.getElementById('tasks'),num=document.getElementById('number'),search=document.getElementById('search'),count=document.getElementById('count'),status=document.getElementById('status');
+ let all=[];
+ try{
+  const response=await fetch('./data/fipi-bank.json',{cache:'no-store'});
+  if(!response.ok) throw new Error('Выгрузка банка ещё не опубликована.');
+  const bank=await response.json(); all=bank.tasks||[];
+  status.textContent='Источник: '+bank.source+'. Всего загружено карточек: '+all.length+'.';
+  render();
+ }catch(error){count.textContent='';status.textContent=error.message+' Запусти обновление банка через GitHub Actions или открой официальный банк ФИПИ.';list.innerHTML='<div class="empty"><a href="https://ege.fipi.ru/bank/?proj=AC437B34557F88EA4115D2F374B0A07B" target="_blank" rel="noopener">Перейти к оригинальным заданиям ФИПИ ↗</a></div>';return;}
+ function render(){
+  const n=num.value,q=search.value.trim().toLocaleLowerCase('ru');
+  const filtered=all.filter(t=>(n==='all'||(t.task_numbers||[]).includes(Number(n)))&&(!q||((t.condition_html||'')+' '+(t.themes||[]).join(' ')+' '+t.qid).toLocaleLowerCase('ru').includes(q)));
+  count.textContent='Показано: '+filtered.length;
+  list.innerHTML='';
+  if(!filtered.length){list.innerHTML='<div class="empty">По этому фильтру заданий не найдено.</div>';return;}
+  const fragment=document.createDocumentFragment();
+  filtered.forEach((t,i)=>{
+   const article=document.createElement('article');article.className='task';
+   const title=document.createElement('h2');title.textContent='Задание ФИПИ · '+t.qid;article.appendChild(title);
+   const condition=document.createElement('div');condition.className='condition';condition.innerHTML=t.condition_html||'<p>Условие не удалось прочитать.</p>';article.appendChild(condition);
+   (t.images||[]).forEach(pic=>{const img=document.createElement('img');img.className='figure';img.loading='lazy';img.src=pic.src;img.alt='Оригинальная иллюстрация задания ФИПИ';article.appendChild(img);});
+   const meta=document.createElement('div');meta.className='meta';meta.textContent='Номер(а): '+((t.task_numbers||[]).join(', ')||'не определён')+' · КЭС: '+(t.themes||[]).join('; ');article.appendChild(meta);
+   fragment.appendChild(article);
+  });
+  list.appendChild(fragment);
+ }
+ num.addEventListener('change',render);search.addEventListener('input',render);
+})();
+</script></main></body></html>
