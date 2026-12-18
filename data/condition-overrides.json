@@ -22,9 +22,5 @@
   "932DDB": {
     "condition_html": "<div class=\"sheet\"><p>Вероятность того, что в случайный момент времени температура тела здорового человека окажется ниже чем <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>37,0</mn><mtext>°</mtext></mrow></math>, равна 0,91. Найдите вероятность того, что в случайный момент времени у здорового человека температура окажется <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>37,0</mn><mtext>°</mtext></mrow></math> или выше.</p></div>",
     "images": []
-  },
-  "E02843": {
-    "condition_html": "<div class=\"sheet\"><p>Вероятность того, что в случайный момент времени температура тела здорового человека окажется ниже чем <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>37,0</mn><mtext>°</mtext></mrow></math>, равна 0,83. Найдите вероятность того, что в случайный момент времени у здорового человека температура окажется <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>37,0</mn><mtext>°</mtext></mrow></math> или выше.</p></div>",
-    "images": []
   }
 }
