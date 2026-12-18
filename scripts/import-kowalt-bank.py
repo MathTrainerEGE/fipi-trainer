@@ -177,44 +177,62 @@ def parse_one(item):
                     section.append(BeautifulSoup(str(sibling), "html.parser") if getattr(sibling, "name", None) else str(sibling))
                 for node in section.select("script,style,nav,footer,form,button,input,select,textarea"):
                     node.decompose()
-                # Some KOWALT solution pages place graph/answer illustrations
-                # outside the text block following the "Решение" heading.
-                # Preserve source-hosted figures from solution-specific containers.
-                existing_sources = {
-                    img.get("src") for img in section.find_all("img")
-                    if img.get("src")
-                }
+                # Preserve source illustrations from the worked solution.
+                # KOWALT uses lazy images, picture/source, external SVG files,
+                # and inline SVG graphs. Search all solution/answer/graph areas.
                 figure_index = 100
-                figure_selectors = (
-                    ".solution__body img, .solution__content img, .solution img, "
-                    ".task__solution img, .solution-graph img, .graph img, figure img"
+                containers = sol.select(
+                    ".solution, .solution__body, .solution__content, "
+                    ".task__solution, .solution-graph, .graph, .plot, "
+                    ".answer, .answer__body, figure, [class*='solution'], "
+                    "[class*='graph'], [class*='plot']"
                 )
-                for image in sol.select(figure_selectors):
-                    src = (image.get("src") or image.get("data-src")
-                           or image.get("data-lazy-src") or image.get("data-original"))
+                candidates = []
+                for container in containers:
+                    candidates.extend(container.select("img, picture, source"))
+                    candidates.extend(container.select("svg"))
+                seen_nodes = set()
+                for visual in candidates:
+                    if id(visual) in seen_nodes:
+                        continue
+                    seen_nodes.add(id(visual))
+                    if visual.name == "svg":
+                        # SVG inside the extracted fragment is already retained.
+                        if visual not in section.descendants:
+                            section.append(BeautifulSoup(str(visual), "html.parser"))
+                        continue
+                    src = (visual.get("src") or visual.get("data-src")
+                           or visual.get("data-lazy-src") or visual.get("data-original")
+                           or visual.get("data-url") or visual.get("srcset"))
+                    if visual.name == "picture":
+                        img = visual.find("img")
+                        if img:
+                            src = (img.get("src") or img.get("data-src")
+                                   or img.get("data-lazy-src") or img.get("data-original"))
                     if not src:
                         continue
+                    src = src.split(",")[0].strip().split(" ")[0]
                     absolute = urljoin(solution_url, src)
-                    if absolute in existing_sources:
-                        continue
+                    alt = (visual.get("alt") or "").lower()
+                    classes = " ".join(visual.get("class", [])).lower()
                     try:
-                        width = int(image.get("width", 0))
+                        width = int(visual.get("width", 0))
                     except (TypeError, ValueError):
                         width = 0
-                    classes = " ".join(image.get("class", [])).lower()
-                    alt = image.get("alt", "").lower()
-                    if width and width < 100 and not any(
-                        token in classes + " " + alt for token in ("graph", "plot", "scheme", "figure")
+                    if width and width < 90 and not any(
+                        token in classes + " " + alt
+                        for token in ("graph", "plot", "scheme", "figure", "diagram")
                     ):
                         continue
                     local = save_image(absolute, slug + "-solution", figure_index)
                     figure_index += 1
                     figure = BeautifulSoup(
-                        f'<figure class="solution-figure"><img src="{local}" alt="{image.get("alt", "Иллюстрация к решению")}"></figure>',
+                        f'<figure class="solution-figure"><img src="{local}" alt="{visual.get("alt", "Иллюстрация к решению")}"></figure>',
                         "html.parser"
                     )
                     section.append(figure)
-                    existing_sources.add(absolute)
+                for node in section.select("script,style,nav,footer,form,button,input,select,textarea"):
+                    node.decompose()
                 solution_html = str(section).strip()
                 if len(BeautifulSoup(solution_html, "html.parser").get_text(" ", strip=True)) < 30:
                     solution_html = ""
