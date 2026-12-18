@@ -62,12 +62,23 @@
    const solutionWrap=document.createElement('div');solutionWrap.className='solution-wrap';
    const solutionToggle=document.createElement('button');solutionToggle.type='button';solutionToggle.className='solution-toggle';solutionToggle.textContent='Решение и ответ';solutionToggle.setAttribute('aria-expanded','false');
    const solution=document.createElement('section');solution.className='solution';solution.hidden=true;
-   if(t.solution_html){solution.innerHTML=t.solution_html;if(isIntervalSetAnswer)solution.querySelectorAll('.solution__answer').forEach(node=>node.remove());}
+   if(t.solution_html){solution.innerHTML=t.solution_html;}
    else{const pending=document.createElement('p');pending.className='solution-pending';pending.textContent='Подробное решение для этой задачи ещё готовится и будет добавлено после проверки.';solution.appendChild(pending);}
    // Render the source's math markup with KaTeX; preserve embedded SVG graphs/diagrams.
    const renderMath=()=>{if(typeof renderMathInElement==='function')renderMathInElement(solution,{delimiters:[{left:'$',right:'$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});};
    renderMath();
-   if(!isIntervalSetAnswer&&t.answer!==undefined&&t.answer!==null&&String(t.answer).trim()!==''){const answer=document.createElement('p');answer.className='solution-answer';answer.appendChild(document.createTextNode('Ответ: '));const rawAnswer=String(t.answer).trim().replace(/^\$|\$/g,'');if(rawAnswer.includes('\\')){const math=document.createElement('span');math.className='answer-math';math.textContent='\\('+rawAnswer+'\\)';answer.appendChild(math);}else{answer.appendChild(document.createTextNode(rawAnswer));}solution.appendChild(answer);renderMath();}
+   if(isIntervalSetAnswer&&t.answer!==undefined&&t.answer!==null&&String(t.answer).trim()!==''){
+     const rawAnswer=String(t.answer).trim().replace(/^\$|\$/g,'');
+     const answer=solution.querySelector('.solution__answer')||document.createElement('p');
+     answer.className='solution-answer';
+     answer.replaceChildren(document.createTextNode('Ответ: '));
+     const math=document.createElement('span');math.className='answer-math';math.textContent='\\('+rawAnswer+'\\)';
+     answer.appendChild(math);
+     if(!answer.isConnected)solution.appendChild(answer);
+     renderMath();
+   }else if(t.answer!==undefined&&t.answer!==null&&String(t.answer).trim()!==''){
+     const answer=document.createElement('p');answer.className='solution-answer';answer.appendChild(document.createTextNode('Ответ: '));const rawAnswer=String(t.answer).trim().replace(/^\$|\$/g,'');if(rawAnswer.includes('\\')){const math=document.createElement('span');math.className='answer-math';math.textContent='\\('+rawAnswer+'\\)';answer.appendChild(math);}else{answer.appendChild(document.createTextNode(rawAnswer));}solution.appendChild(answer);renderMath();
+   }
    solutionToggle.addEventListener('click',()=>{solution.hidden=!solution.hidden;solutionToggle.setAttribute('aria-expanded',String(!solution.hidden));});
    solutionWrap.append(solutionToggle,solution);article.appendChild(solutionWrap);
    const report=document.createElement('a');report.className='report-error';report.href='https://github.com/vladeeka/fipi-trainer/issues/new';report.target='_blank';report.rel='noopener';report.textContent='Сообщить об ошибке';article.appendChild(report);
