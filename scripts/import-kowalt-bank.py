@@ -41,7 +41,7 @@ def get(url: str) -> str:
 
 def collect_problem_urls():
     found = {}
-    for page in range(1, 30):
+    for page in range(1, 13):
         url = BANK if page == 1 else f"{BANK}page-{page}/"
         html = get(url)
         soup = BeautifulSoup(html, "html.parser")
@@ -55,11 +55,6 @@ def collect_problem_urls():
                 page_found += 1
         print(f"Catalogue page {page}: {page_found} task links; unique {len(found)}", flush=True)
         if page_found == 0:
-            break
-        # The catalogue has explicit numbered pagination; stop once the last page
-        # no longer links forward.
-        next_link = soup.find("a", string=re.compile(r"Далее|Следующая", re.I))
-        if not next_link and page > 1:
             break
     return found
 
