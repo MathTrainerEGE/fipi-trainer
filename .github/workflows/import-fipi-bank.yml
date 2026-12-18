@@ -6,8 +6,6 @@ on:
       - 'scripts/build-fipi-bank.py'
       - '.github/workflows/import-fipi-bank.yml'
   workflow_dispatch:
-  schedule:
-    - cron: "17 3 * * 1"
 
 permissions:
   contents: write
