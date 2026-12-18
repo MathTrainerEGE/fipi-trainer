@@ -37,11 +37,12 @@ def clean_html(node: Tag | None) -> str:
 def main():
     ASSETS.mkdir(parents=True, exist_ok=True)
     session=requests.Session(); session.headers.update(HEADERS)
-    # FIPI uses a certificate chain that is not trusted by some hosted runners.
-    # This is public bank content; disable TLS verification only for this import job.
+    # Connect directly to the task-list endpoint. The old homepage warm-up was redundant.
     verify=False
-    warm=session.get("https://ege.fipi.ru/bank/index.php",params={"proj":PROJECT},timeout=45,verify=verify)
-    warm.raise_for_status()
+    from requests.adapters import HTTPAdapter
+    from urllib3.util.retry import Retry
+    retry=Retry(total=3, connect=3, read=2, backoff_factor=2, status_forcelist=[429,500,502,503,504], allowed_methods=["GET"])
+    session.mount("https://", HTTPAdapter(max_retries=retry))
     all_tasks={}
     page=0; total_pages=None
     while total_pages is None or page < total_pages:
