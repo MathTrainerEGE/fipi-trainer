@@ -177,6 +177,44 @@ def parse_one(item):
                     section.append(BeautifulSoup(str(sibling), "html.parser") if getattr(sibling, "name", None) else str(sibling))
                 for node in section.select("script,style,nav,footer,form,button,input,select,textarea"):
                     node.decompose()
+                # Some KOWALT solution pages place graph/answer illustrations
+                # outside the text block following the "Решение" heading.
+                # Preserve source-hosted figures from solution-specific containers.
+                existing_sources = {
+                    img.get("src") for img in section.find_all("img")
+                    if img.get("src")
+                }
+                figure_index = 100
+                figure_selectors = (
+                    ".solution__body img, .solution__content img, .solution img, "
+                    ".task__solution img, .solution-graph img, .graph img, figure img"
+                )
+                for image in sol.select(figure_selectors):
+                    src = (image.get("src") or image.get("data-src")
+                           or image.get("data-lazy-src") or image.get("data-original"))
+                    if not src:
+                        continue
+                    absolute = urljoin(solution_url, src)
+                    if absolute in existing_sources:
+                        continue
+                    try:
+                        width = int(image.get("width", 0))
+                    except (TypeError, ValueError):
+                        width = 0
+                    classes = " ".join(image.get("class", [])).lower()
+                    alt = image.get("alt", "").lower()
+                    if width and width < 100 and not any(
+                        token in classes + " " + alt for token in ("graph", "plot", "scheme", "figure")
+                    ):
+                        continue
+                    local = save_image(absolute, slug + "-solution", figure_index)
+                    figure_index += 1
+                    figure = BeautifulSoup(
+                        f'<figure class="solution-figure"><img src="{local}" alt="{image.get("alt", "Иллюстрация к решению")}"></figure>',
+                        "html.parser"
+                    )
+                    section.append(figure)
+                    existing_sources.add(absolute)
                 solution_html = str(section).strip()
                 if len(BeautifulSoup(solution_html, "html.parser").get_text(" ", strip=True)) < 30:
                     solution_html = ""
