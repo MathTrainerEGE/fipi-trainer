@@ -150,6 +150,11 @@ def parse_one(item):
     # Keep prior inline-math replacements; do not overwrite them with the
     # original parsed block (which would reintroduce raster formula fragments).
     condition_html = str(parsed_condition)
+    # KOWALT occasionally serializes a combining accent as U+FFFD inside MathML.
+    if slug.lower() == "697ac9":
+        condition_html = re.sub(r"бо<math\b[^>]*>[\s\S]*?<mi>�</mi>[\s\S]*?</math>ьшую", "бо́льшую", condition_html, flags=re.I)
+    if "�" in condition_html:
+        print(f"Warning: replacement character remains in condition {slug}; inspect source before publishing", flush=True)
 
     # Import the task-specific worked solution and final answer from KOWALT.
     # It is attributed to the source, not presented as an official FIPI explanation.
