@@ -177,60 +177,46 @@ def parse_one(item):
                     section.append(BeautifulSoup(str(sibling), "html.parser") if getattr(sibling, "name", None) else str(sibling))
                 for node in section.select("script,style,nav,footer,form,button,input,select,textarea"):
                     node.decompose()
-                # Preserve source illustrations from the worked solution.
-                # KOWALT uses lazy images, picture/source, external SVG files,
-                # and inline SVG graphs. Search all solution/answer/graph areas.
+                # Preserve original figures exactly where they occur in the extracted solution.
+                # Scan the extracted solution fragment itself: KOWALT does not use one
+                # consistent CSS class for diagrams, so class-based selectors miss them.
                 figure_index = 100
-                containers = sol.select(
-                    ".solution, .solution__body, .solution__content, "
-                    ".task__solution, .solution-graph, .graph, .plot, "
-                    ".answer, .answer__body, figure, [class*='solution'], "
-                    "[class*='graph'], [class*='plot']"
-                )
-                candidates = []
-                for container in containers:
-                    candidates.extend(container.select("img, picture, source"))
-                    candidates.extend(container.select("svg"))
-                seen_nodes = set()
-                for visual in candidates:
-                    if id(visual) in seen_nodes:
-                        continue
-                    seen_nodes.add(id(visual))
+                for visual in list(section.select("img, picture, source, svg")):
                     if visual.name == "svg":
-                        # SVG inside the extracted fragment is already retained.
-                        if visual not in section.descendants:
-                            section.append(BeautifulSoup(str(visual), "html.parser"))
+                        # Inline SVG is already part of the solution fragment; keep it unchanged.
                         continue
-                    src = (visual.get("src") or visual.get("data-src")
-                           or visual.get("data-lazy-src") or visual.get("data-original")
-                           or visual.get("data-url") or visual.get("srcset"))
+                    image_node = visual
                     if visual.name == "picture":
-                        img = visual.find("img")
-                        if img:
-                            src = (img.get("src") or img.get("data-src")
-                                   or img.get("data-lazy-src") or img.get("data-original"))
+                        image_node = visual.find("img") or visual.find("source")
+                    if image_node is None:
+                        continue
+                    src = (image_node.get("src") or image_node.get("data-src")
+                           or image_node.get("data-lazy-src") or image_node.get("data-original")
+                           or image_node.get("data-url") or image_node.get("srcset"))
                     if not src:
                         continue
                     src = src.split(",")[0].strip().split(" ")[0]
                     absolute = urljoin(solution_url, src)
-                    alt = (visual.get("alt") or "").lower()
-                    classes = " ".join(visual.get("class", [])).lower()
+                    alt = image_node.get("alt") or "Оригинальная иллюстрация из решения KOWALT"
+                    classes = " ".join(image_node.get("class", [])).lower()
                     try:
-                        width = int(visual.get("width", 0))
+                        width = int(image_node.get("width", 0))
                     except (TypeError, ValueError):
                         width = 0
+                    # Tiny raster formula glyphs are not diagrams; preserve meaningful figures.
                     if width and width < 90 and not any(
-                        token in classes + " " + alt
+                        token in classes + " " + alt.lower()
                         for token in ("graph", "plot", "scheme", "figure", "diagram")
                     ):
                         continue
                     local = save_image(absolute, slug + "-solution", figure_index)
                     figure_index += 1
-                    figure = BeautifulSoup(
-                        f'<figure class="solution-figure"><img src="{local}" alt="{visual.get("alt", "Иллюстрация к решению")}"></figure>',
-                        "html.parser"
-                    )
-                    section.append(figure)
+                    image_node["src"] = local
+                    for attr in ("data-src", "data-lazy-src", "data-original",
+                                 "data-url", "srcset", "loading"):
+                        image_node.attrs.pop(attr, None)
+                    if visual.name == "source":
+                        visual.decompose()
                 for node in section.select("script,style,nav,footer,form,button,input,select,textarea"):
                     node.decompose()
                 solution_html = str(section).strip()
