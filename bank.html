@@ -33,7 +33,7 @@
   filtered.forEach((t,i)=>{
    const article=document.createElement('article');article.className='task';
    const title=document.createElement('h2');title.textContent=(t.task_numbers&&t.task_numbers.length?'Задание №'+t.task_numbers.join(', ')+' · ':'Задание банка · ')+t.qid;article.appendChild(title);
-   const condition=document.createElement('div');condition.className='condition';condition.innerHTML=t.condition_html||'<p>Условие не удалось прочитать.</p>';article.appendChild(condition);
+   const condition=document.createElement('div');condition.className='condition';let conditionHtml=t.condition_html||'<p>Условие не удалось прочитать.</p>';conditionHtml=conditionHtml.replace(/^\s*<article\b[^>]*>/i,'').replace(/<\/article>\s*$/i,'');condition.innerHTML=conditionHtml;article.appendChild(condition);
    (t.images||[]).forEach(pic=>{const img=document.createElement('img');img.className='figure';img.loading='lazy';img.src=pic.src;img.alt='Оригинальная иллюстрация задания ФИПИ';article.appendChild(img);});
    const meta=document.createElement('div');meta.className='meta';meta.textContent='Номер(а): '+((t.task_numbers||[]).join(', ')||'вне текущей нумерации')+' · Источник: KOWALT / открытый банк ФИПИ';article.appendChild(meta);
    if(t.answer){const answer=document.createElement('p');answer.className='meta';answer.textContent='Ответ: '+t.answer;article.appendChild(answer);}
