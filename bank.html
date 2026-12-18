@@ -8,19 +8,19 @@
 <div class="muted">Источник заданий: KOWALT · профильная математика</div><h1>Каталог заданий №1–19</h1>
 <section class="panel"><p>Используем каталог KOWALT: 826 заданий, распределённых по всем 19 номерам профильного ЕГЭ. Выберите номер, чтобы открыть полный набор задач на сайте-источнике. Условия и иллюстрации остаются на KOWALT; мы не выдаём их за собственную или прямую выгрузку с ФИПИ.</p>
 <div class="controls"><label for="number">Номер задания</label><select id="number"><option value="all">Все номера</option><option value="1">№1</option><option value="2">№2</option><option value="3">№3</option><option value="4">№4</option><option value="5">№5</option><option value="6">№6</option><option value="7">№7</option><option value="8">№8</option><option value="9">№9</option><option value="10">№10</option><option value="11">№11</option><option value="12">№12</option><option value="13">№13</option><option value="14">№14</option><option value="15">№15</option><option value="16">№16</option><option value="17">№17</option><option value="18">№18</option><option value="19">№19</option></select><input id="search" type="search" placeholder="Поиск по условию или коду"><strong id="count">Загрузка…</strong></div>
-<div class="status" id="status" aria-live="polite">Загружаю выгрузку официального банка…</div></section>
+<div class="status" id="status" aria-live="polite">Загружаю задания из каталога KOWALT…</div></section>
 <div id="tasks"></div>
 <script>
 (async function(){
  const list=document.getElementById('tasks'),num=document.getElementById('number'),search=document.getElementById('search'),count=document.getElementById('count'),status=document.getElementById('status');
  let all=[];
  try{
-  const response=await fetch('./data/fipi-bank.json',{cache:'no-store'});
+  const response=await fetch('./data/kowalt-bank.json',{cache:'no-store'});
   if(!response.ok) throw new Error('Выгрузка банка ещё не опубликована.');
   const bank=await response.json(); all=bank.tasks||[];
   const requested=new URLSearchParams(location.search).get('number');
   if(requested && Number(requested)>=1 && Number(requested)<=19) num.value=requested;
-  status.textContent='Источник: '+bank.source+'. Всего загружено карточек: '+all.length+'.';
+  status.textContent='Источник: '+bank.source+'. Загружено карточек: '+all.length+'. Ответы и рисунки добавляются из карточек источника; подробные решения будут проверяться и публиковаться отдельно.';
   render();
  }catch(error){const catalogs=[['1','Планиметрия',56],['2','Векторы',26],['3','Стереометрия',57],['4','Начала теории вероятностей',64],['5','Вероятности сложных событий',46],['6','Простейшие уравнения',54],['7','Вычисления и преобразования',58],['8','Производная и её применение',18],['9','Задачи с прикладным содержанием',58],['10','Текстовые задачи',62],['11','Графики функций',40],['12','Наибольшее и наименьшее значения функций',60],['13','Уравнения',59],['14','Стереометрическая задача',44],['15','Неравенства',40],['16','Экономическая задача',6],['17','Планиметрическая задача',46],['18','Задача с параметром',21],['19','Числа и их свойства',11]];const requested=new URLSearchParams(location.search).get('number');if(requested&&Number(requested)>=1&&Number(requested)<=19)num.value=requested;status.textContent='Источник: каталог KOWALT. Доступно 826 заданий по всем 19 номерам профильного ЕГЭ.';function renderCatalogs(){const selected=num.value==='all'?catalogs:catalogs.filter(x=>x[0]===num.value);count.textContent=(num.value==='all'?'826 заданий · 19 номеров':selected[0][2]+' заданий · №'+num.value);list.innerHTML='<section class="panel"><h2>'+(num.value==='all'?'Все задания по номерам':'Задания №'+num.value)+'</h2><p class="muted">Ссылки ведут в каталог KOWALT, который группирует задания по номерам. Иллюстрации стороннего каталога не выдаются за оригиналы ФИПИ; на страницах задач доступен переход к официальному банку.</p>'+selected.map(x=>'<article class="task"><h2>№'+x[0]+' · '+x[1]+' <span class="muted">('+x[2]+' заданий)</span></h2><a href="https://ege.kowalt.ru/matematika-profil/zadanie-'+x[0]+'/" target="_blank" rel="noopener">Открыть все задания №'+x[0]+' ↗</a></article>').join('')+'<p><a href="https://ege.kowalt.ru/matematika-profil/bank/" target="_blank" rel="noopener">Полный каталог банка (1148 условий, включая вне текущей нумерации) ↗</a></p></section>';}renderCatalogs();num.addEventListener('change',renderCatalogs);return;}
  function render(){
@@ -32,10 +32,14 @@
   const fragment=document.createDocumentFragment();
   filtered.forEach((t,i)=>{
    const article=document.createElement('article');article.className='task';
-   const title=document.createElement('h2');title.textContent='Задание ФИПИ · '+t.qid;article.appendChild(title);
+   const title=document.createElement('h2');title.textContent=(t.task_numbers&&t.task_numbers.length?'Задание №'+t.task_numbers.join(', ')+' · ':'Задание банка · ')+t.qid;article.appendChild(title);
    const condition=document.createElement('div');condition.className='condition';condition.innerHTML=t.condition_html||'<p>Условие не удалось прочитать.</p>';article.appendChild(condition);
    (t.images||[]).forEach(pic=>{const img=document.createElement('img');img.className='figure';img.loading='lazy';img.src=pic.src;img.alt='Оригинальная иллюстрация задания ФИПИ';article.appendChild(img);});
-   const meta=document.createElement('div');meta.className='meta';meta.textContent='Номер(а): '+((t.task_numbers||[]).join(', ')||'не определён')+' · КЭС: '+(t.themes||[]).join('; ');article.appendChild(meta);
+   const meta=document.createElement('div');meta.className='meta';meta.textContent='Номер(а): '+((t.task_numbers||[]).join(', ')||'вне текущей нумерации')+' · Источник: KOWALT / открытый банк ФИПИ';article.appendChild(meta);
+   if(t.answer){const answer=document.createElement('p');answer.className='meta';answer.textContent='Ответ: '+t.answer;article.appendChild(answer);}
+   if(t.source_url){const source=document.createElement('a');source.href=t.source_url;source.target='_blank';source.rel='noopener';source.textContent='Открыть исходную карточку KOWALT ↗';article.appendChild(source);}
+   if(t.solution_source_url){const sol=document.createElement('p');sol.className='meta';const link=document.createElement('a');link.href=t.solution_source_url;link.target='_blank';link.rel='noopener';link.textContent='Сверить опубликованный разбор на KOWALT ↗';sol.appendChild(link);article.appendChild(sol);}
+   const pending=document.createElement('p');pending.className='meta';pending.textContent='Подробное авторское решение на этом сайте: '+(t.solution_html?'добавлено':'ещё не добавлено; требуется отдельная проверка');article.appendChild(pending);
    fragment.appendChild(article);
   });
   list.appendChild(fragment);
