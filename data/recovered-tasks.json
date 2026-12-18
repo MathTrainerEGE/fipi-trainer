@@ -1,0 +1,37 @@
+{
+  "source": "KOWALT",
+  "tasks": [
+    {
+      "qid": "1DD37A",
+      "fipi_id": "1DD37A",
+      "title": "Задание 1.9",
+      "task_numbers": [
+        1
+      ],
+      "condition_html": "<article class=\"task\" data-answer=\"3\" data-slot=\"1\" data-url=\"/matematika-profil/problem/1dd37a/\"><div class=\"sheet\"><p>В треугольнике ABC сторона AB равна 3√2, угол C равен 135°. Найдите радиус окружности, описанной около этого треугольника.</p></div><p class=\"condition-transcription\">Обозначения и данные с исходной схемы KOWALT записаны словами: треугольник ABC, сторона AB = 3√2, угол C = 135°.</p><p class=\"verification\">Условие и ответ сверены с KOWALT.</p></article>",
+      "images": [],
+      "answer": "3",
+      "solution_html": "<div class=\"source-solution\"><ol><li>По расширенной теореме синусов: AB = 2R·sin C.</li><li>3√2 = 2R·sin 135° = R√2.</li><li>R = 3.</li></ol><p class=\"solution__answer\">Ответ: <b>3</b></p></div>",
+      "source_url": "https://ege.kowalt.ru/matematika-profil/problem/1dd37a/",
+      "source_name": "KOWALT (условие из открытого банка ФИПИ)",
+      "solution_source_url": "https://ege.kowalt.ru/matematika-profil/problem/1dd37a/reshenie/",
+      "solution_status": "сверено с опубликованным решением KOWALT"
+    },
+    {
+      "qid": "F82962",
+      "fipi_id": "F82962",
+      "title": "Задание 8.5",
+      "task_numbers": [
+        8
+      ],
+      "condition_html": "<article class=\"task\" data-answer=\"-6\" data-slot=\"8\" data-url=\"/matematika-profil/problem/f82962/\"><div class=\"sheet\"><p>Найдите точку минимума функции y = (x + 5)e^(x − 3).</p></div><p class=\"condition-transcription\">Формула из исходного условия KOWALT записана текстом: y = (x + 5)e^(x − 3).</p><p class=\"verification\">Условие и ответ сверены с KOWALT.</p></article>",
+      "images": [],
+      "answer": "-6",
+      "solution_html": "<div class=\"source-solution\"><ol><li>Производная: y′ = e^(x − 3)(x + 6).</li><li>Поскольку e^(x − 3) &gt; 0, знак производной определяется x + 6.</li><li>Функция убывает при x &lt; −6 и возрастает при x &gt; −6. Точка минимума: −6.</li></ol><p class=\"solution__answer\">Ответ: <b>−6</b></p></div>",
+      "source_url": "https://ege.kowalt.ru/matematika-profil/problem/f82962/",
+      "source_name": "KOWALT (условие из открытого банка ФИПИ)",
+      "solution_source_url": "https://ege.kowalt.ru/matematika-profil/problem/f82962/reshenie/",
+      "solution_status": "сверено с опубликованным решением KOWALT"
+    }
+  ]
+}
