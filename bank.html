@@ -38,7 +38,7 @@
    const meta=document.createElement('div');meta.className='meta';meta.textContent='Номер(а): '+((t.task_numbers||[]).join(', ')||'вне текущей нумерации')+' · Источник: KOWALT / открытый банк ФИПИ';article.appendChild(meta);
    if(t.answer){const answer=document.createElement('p');answer.className='meta';answer.textContent='Ответ: '+t.answer;article.appendChild(answer);}
    if(t.source_url){const source=document.createElement('a');source.href=t.source_url;source.target='_blank';source.rel='noopener';source.textContent='Открыть исходную карточку KOWALT ↗';article.appendChild(source);}
-   if(t.solution_html){const solution=document.createElement('section');solution.className='solution';solution.innerHTML=t.solution_html;article.appendChild(solution);}
+   if(t.solution_html){const solution=document.createElement('section');solution.className='solution';solution.innerHTML=t.solution_html;const credit=document.createElement('p');credit.className='solution-source';credit.textContent='Разбор из карточки KOWALT (не официальное решение ФИПИ).';solution.appendChild(credit);article.appendChild(solution);}
    else {const pending=document.createElement('p');pending.className='solution-pending';pending.textContent='Подробное решение для этой задачи ещё готовится и будет добавлено после проверки.';article.appendChild(pending);}
    fragment.appendChild(article);
   });
