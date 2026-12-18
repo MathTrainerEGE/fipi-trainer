@@ -44,5 +44,14 @@
         "alt": ""
       }
     ]
+  },
+  "697AC9": {
+    "condition_html": "<article class=\"task\" data-answer=\"9\" data-slot=\"1\" data-url=\"/matematika-profil/problem/697ac9/\" id=\"t-697ac9\"><div class=\"task__head\"><span class=\"task__done\" hidden=\"\">✓ Решено</span></div><div class=\"sheet\"><table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"645\"><tr><td valign=\"top\" width=\"358\"><p>Стороны параллелограмма равны 18 и 20. Высота, опущенная на меньшую из этих сторон, равна 10. Найдите длину высоты, опущенной на большую сторону параллелограмма.</p></td><td valign=\"top\" width=\"287\"><p align=\"right\"><picture><source srcset=\"/img/adb3b90e88c9b19641ef93ea94fd8265-1.webp\" type=\"image/webp\"/></picture></p></td></tr></table><p><span> </span></p></div><p class=\"verification\">Ответ принят банком ФИПИ · Объяснение подготовлено отдельно</p><p class=\"task__solve\"><a href=\"/matematika-profil/problem/697ac9/reshenie/\">Решение и ответ →</a></p><p class=\"task__tools\"><a aria-label=\"Сообщить об ошибке в задании № 697AC9\" class=\"task__report\" href=\"mailto:info@kowalt.ru?subject=%D0%9E%D1%88%D0%B8%D0%B1%D0%BA%D0%B0%20%D0%B2%20%D0%B7%D0%B0%D0%B4%D0%B0%D0%BD%D0%B8%D0%B8%20%E2%84%96%20697AC9&amp;body=%D0%97%D0%B0%D0%B4%D0%B0%D0%BD%D0%B8%D0%B5%3A%20https%3A%2F%2Fege.kowalt.ru%2Fmatematika-profil%2Fproblem%2F697ac9%2F%0A%0A%D0%A7%D1%82%D0%BE%20%D0%BD%D0%B5%20%D1%82%D0%B0%D0%BA%3A%0A\">Сообщить об ошибке</a></p></article>",
+    "images": [
+      {
+        "src": "./assets/kowalt/697ac9-1.png",
+        "alt": ""
+      }
+    ]
   }
 }
