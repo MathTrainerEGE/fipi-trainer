@@ -22,6 +22,62 @@
 .solution .katex-html{max-width:100%;}
 .condition-formula{display:inline-block;font-weight:650;white-space:normal;unicode-bidi:isolate;padding:0 .12em;}
 @media(max-width:600px){.condition .sheet p,.solution p,.solution li{line-height:1.7;margin:10px 0;}.solution{padding:12px 10px;overflow:hidden}.condition .sheet table{table-layout:fixed}.condition .sheet td{overflow-wrap:anywhere;}}
+
+/* Final layout guard: keep inline formula boxes in normal text flow. */
+.condition .sheet math,
+.solution .solution__body math{
+  display:inline-block!important;
+  position:static!important;
+  vertical-align:middle!important;
+  max-width:100%!important;
+  white-space:normal!important;
+  line-height:1.5!important;
+  margin:0 .06em!important;
+}
+.condition .sheet math[display="block"],
+.solution .solution__body math[display="block"]{
+  display:block!important;
+  width:max-content;
+  max-width:100%!important;
+  overflow-x:auto!important;
+  overflow-y:hidden!important;
+  margin:12px auto!important;
+  padding:4px 2px!important;
+}
+.condition .sheet p,
+.solution .solution__body p,
+.solution .solution__body li{
+  position:static!important;
+  clear:both;
+  line-height:1.75!important;
+  min-height:0;
+}
+.condition .sheet table{
+  border-spacing:0!important;
+}
+.condition .sheet td{
+  vertical-align:top!important;
+  overflow-wrap:anywhere!important;
+}
+.condition-transcription{
+  margin:12px 0!important;
+  padding:10px 12px!important;
+  border-left:3px solid #8bb8f0;
+  background:#101d30;
+  border-radius:6px;
+  line-height:1.7!important;
+}
+@media(max-width:600px){
+  .condition .sheet math,
+  .solution .solution__body math{
+    font-size:clamp(15px,4vw,19px)!important;
+  }
+  .condition .sheet math[display="block"],
+  .solution .solution__body math[display="block"]{
+    width:100%!important;
+    overflow-x:auto!important;
+  }
+}
 </style></head><body><main>
 <header><a class="btn" href="./index.html">← Главная</a><a class="btn" href="https://ege.kowalt.ru/matematika-profil/" target="_blank" rel="noopener">Каталог KOWALT ↗</a></header>
 <div class="muted">Источник заданий: KOWALT · профильная математика</div><h1>Каталог заданий №1–19</h1>
