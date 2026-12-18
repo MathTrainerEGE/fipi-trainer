@@ -40,7 +40,7 @@
    const checkButton=document.createElement('button');checkButton.type='button';checkButton.textContent='Проверить';
    answerBox.append(answerInput,checkButton);article.appendChild(answerBox);
    const feedback=document.createElement('div');feedback.className='answer-feedback';feedback.setAttribute('aria-live','polite');article.appendChild(feedback);
-   const normalize=value=>String(value??'').trim().toLocaleLowerCase('ru').replace(/\\s+/g,'').replace(/,/g,'.').replace(/−/g,'-');
+   const normalize=value=>String(value??'').trim().toLocaleLowerCase('ru').replace(/\s+/g,'').replace(/,/g,'.').replace(/−/g,'-');
    const checkAnswer=()=>{if(!answerInput.value.trim()){feedback.className='answer-feedback bad';feedback.textContent='Введите ответ.';answerInput.focus();return;}if(t.answer!==undefined&&t.answer!==null&&normalize(answerInput.value)===normalize(t.answer)){feedback.className='answer-feedback good';feedback.textContent='Всё верно!';}else{feedback.className='answer-feedback bad';feedback.textContent='Неверно. Попробуйте ещё раз.';answerInput.focus();answerInput.select();}};
    checkButton.addEventListener('click',checkAnswer);answerInput.addEventListener('keydown',event=>{if(event.key==='Enter')checkAnswer();});
    const solutionWrap=document.createElement('div');solutionWrap.className='solution-wrap';
