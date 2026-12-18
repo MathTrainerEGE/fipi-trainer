@@ -32,6 +32,12 @@
       "source_name": "KOWALT (условие из открытого банка ФИПИ)",
       "solution_source_url": "https://ege.kowalt.ru/matematika-profil/problem/f82962/reshenie/",
       "solution_status": "сверено с опубликованным решением KOWALT"
+    },
+    {
+      "qid": "713053",
+      "answer": "-24",
+      "solution_html": "<div class=\"source-solution\"><ol><li>По графику функция f(x) = a√x проходит через точки (1; −4) и (4; −8), поэтому a = −4.</li><li>Тогда f(36) = −4√36 = −4·6 = −24.</li></ol><p class=\"solution__answer\">Ответ: <b>−24</b></p></div>",
+      "solution_status": "решение восстановлено по числовым отметкам исходного графика KOWALT"
     }
   ]
 }
