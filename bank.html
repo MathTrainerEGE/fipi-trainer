@@ -44,23 +44,27 @@
    condition.querySelectorAll('picture').forEach(node=>node.remove());
    article.appendChild(condition);
    (t.images||[]).forEach(pic=>{const img=document.createElement('img');img.className='figure';img.loading='lazy';img.src=pic.src;img.alt='Иллюстрация к заданию';article.appendChild(img);});
-   const answerBox=document.createElement('div');answerBox.className='answer-check';
-   const answerInput=document.createElement('input');answerInput.type='text';answerInput.inputMode='decimal';answerInput.autocomplete='off';answerInput.placeholder='Введите ответ';answerInput.setAttribute('aria-label','Ваш ответ');
-   const checkButton=document.createElement('button');checkButton.type='button';checkButton.textContent='Проверить';
-   answerBox.append(answerInput,checkButton);article.appendChild(answerBox);
-   const feedback=document.createElement('div');feedback.className='answer-feedback';feedback.setAttribute('aria-live','polite');article.appendChild(feedback);
-   const normalize=value=>String(value??'').trim().toLocaleLowerCase('ru').replace(/\s+/g,'').replace(/,/g,'.').replace(/−/g,'-');
-   const checkAnswer=()=>{if(!answerInput.value.trim()){feedback.className='answer-feedback bad';feedback.textContent='Введите ответ.';answerInput.focus();return;}if(t.answer!==undefined&&t.answer!==null&&normalize(answerInput.value)===normalize(t.answer)){feedback.className='answer-feedback good';feedback.textContent='Всё верно!';}else{feedback.className='answer-feedback bad';feedback.textContent='Неверно. Попробуйте ещё раз.';answerInput.focus();answerInput.select();}};
-   checkButton.addEventListener('click',checkAnswer);answerInput.addEventListener('keydown',event=>{if(event.key==='Enter')checkAnswer();});
+   // Parameter-range answers cannot be entered into the single-value answer field.
+   const isParameterSetAnswer=/^\s*a\s*(?:\\in|∈)/i.test(String(t.answer??'').replace(/\$/g,''));
+   if(!isParameterSetAnswer){
+      const answerBox=document.createElement('div');answerBox.className='answer-check';
+      const answerInput=document.createElement('input');answerInput.type='text';answerInput.inputMode='decimal';answerInput.autocomplete='off';answerInput.placeholder='Введите ответ';answerInput.setAttribute('aria-label','Ваш ответ');
+      const checkButton=document.createElement('button');checkButton.type='button';checkButton.textContent='Проверить';
+      answerBox.append(answerInput,checkButton);article.appendChild(answerBox);
+      const feedback=document.createElement('div');feedback.className='answer-feedback';feedback.setAttribute('aria-live','polite');article.appendChild(feedback);
+      const normalize=value=>String(value??'').trim().toLocaleLowerCase('ru').replace(/\s+/g,'').replace(/,/g,'.').replace(/−/g,'-');
+      const checkAnswer=()=>{if(!answerInput.value.trim()){feedback.className='answer-feedback bad';feedback.textContent='Введите ответ.';answerInput.focus();return;}if(t.answer!==undefined&&t.answer!==null&&normalize(answerInput.value)===normalize(t.answer)){feedback.className='answer-feedback good';feedback.textContent='Всё верно!';}else{feedback.className='answer-feedback bad';feedback.textContent='Неверно. Попробуйте ещё раз.';answerInput.focus();answerInput.select();}};
+      checkButton.addEventListener('click',checkAnswer);answerInput.addEventListener('keydown',event=>{if(event.key==='Enter')checkAnswer();});
+   }
    const solutionWrap=document.createElement('div');solutionWrap.className='solution-wrap';
    const solutionToggle=document.createElement('button');solutionToggle.type='button';solutionToggle.className='solution-toggle';solutionToggle.textContent='Решение и ответ';solutionToggle.setAttribute('aria-expanded','false');
    const solution=document.createElement('section');solution.className='solution';solution.hidden=true;
-   if(t.solution_html){solution.innerHTML=t.solution_html;}
+   if(t.solution_html){solution.innerHTML=t.solution_html;if(isParameterSetAnswer)solution.querySelectorAll('.solution__answer').forEach(node=>node.remove());}
    else{const pending=document.createElement('p');pending.className='solution-pending';pending.textContent='Подробное решение для этой задачи ещё готовится и будет добавлено после проверки.';solution.appendChild(pending);}
    // Render the source's math markup with KaTeX; preserve embedded SVG graphs/diagrams.
    const renderMath=()=>{if(typeof renderMathInElement==='function')renderMathInElement(solution,{delimiters:[{left:'$',right:'$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});};
    renderMath();
-   if(t.answer!==undefined&&t.answer!==null&&String(t.answer).trim()!==''){const answer=document.createElement('p');answer.className='solution-answer';answer.appendChild(document.createTextNode('Ответ: '));const rawAnswer=String(t.answer).trim().replace(/^\$|\$/g,'');if(rawAnswer.includes('\\')){const math=document.createElement('span');math.className='answer-math';math.textContent='\\('+rawAnswer+'\\)';answer.appendChild(math);}else{answer.appendChild(document.createTextNode(rawAnswer));}solution.appendChild(answer);renderMath();}
+   if(!isParameterSetAnswer&&t.answer!==undefined&&t.answer!==null&&String(t.answer).trim()!==''){const answer=document.createElement('p');answer.className='solution-answer';answer.appendChild(document.createTextNode('Ответ: '));const rawAnswer=String(t.answer).trim().replace(/^\$|\$/g,'');if(rawAnswer.includes('\\')){const math=document.createElement('span');math.className='answer-math';math.textContent='\\('+rawAnswer+'\\)';answer.appendChild(math);}else{answer.appendChild(document.createTextNode(rawAnswer));}solution.appendChild(answer);renderMath();}
    solutionToggle.addEventListener('click',()=>{solution.hidden=!solution.hidden;solutionToggle.setAttribute('aria-expanded',String(!solution.hidden));});
    solutionWrap.append(solutionToggle,solution);article.appendChild(solutionWrap);
    const report=document.createElement('a');report.className='report-error';report.href='https://github.com/vladeeka/fipi-trainer/issues/new';report.target='_blank';report.rel='noopener';report.textContent='Сообщить об ошибке';article.appendChild(report);
