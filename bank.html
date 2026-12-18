@@ -37,7 +37,7 @@
    condition.querySelectorAll('.task__head,.verification,.task__solve,.task__tools,.task__done,.task__report').forEach(node=>node.remove());
    const inlineImageIndexes=new Set();
    const pictures=[...condition.querySelectorAll('picture')];
-   pictures.forEach((picture,index)=>{const paragraph=picture.closest('p');const inline=!!(paragraph&&paragraph.textContent.replace(/\\s+/g,'').length);if(inline&&(t.images||[])[index]){const img=document.createElement('img');img.className='inline-math';img.loading='lazy';img.src=t.images[index].src;img.alt='Математическое обозначение';picture.replaceWith(img);inlineImageIndexes.add(index);}});
+   pictures.forEach((picture,index)=>{const paragraph=picture.closest('p');const inline=!!(paragraph&&paragraph.textContent.replace(/\s+/g,'').length);if(inline&&(t.images||[])[index]){const img=document.createElement('img');img.className='inline-math';img.loading='lazy';img.src=t.images[index].src;img.alt='Математическое обозначение';picture.replaceWith(img);inlineImageIndexes.add(index);}});
    article.appendChild(condition);
    (t.images||[]).forEach((pic,index)=>{if(inlineImageIndexes.has(index))return;const img=document.createElement('img');img.className='figure';img.loading='lazy';img.src=pic.src;img.alt='Иллюстрация к заданию';article.appendChild(img);});
    const answerBox=document.createElement('div');answerBox.className='answer-check';
