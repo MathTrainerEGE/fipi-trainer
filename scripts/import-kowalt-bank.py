@@ -21,13 +21,13 @@ BANK = BASE + "/bank/"
 OUT = Path("data/kowalt-bank.json")
 ASSETS = Path("assets/kowalt")
 HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; FIPI-Trainer educational importer/1.0; +https://vladeeka.github.io/fipi-trainer/)"}
-TIMEOUT = 35
+TIMEOUT = 60
 SESSION = requests.Session()
 SESSION.headers.update(HEADERS)
 
 def get(url: str) -> str:
     last = None
-    for attempt in range(4):
+    for attempt in range(6):
         try:
             r = SESSION.get(url, timeout=TIMEOUT)
             r.raise_for_status()
@@ -35,7 +35,7 @@ def get(url: str) -> str:
             return r.text
         except requests.RequestException as exc:
             last = exc
-            time.sleep(1.5 * (attempt + 1))
+            time.sleep(2.0 * (attempt + 1))
     raise RuntimeError(f"GET failed: {url}: {last}")
 
 def collect_problem_urls():
