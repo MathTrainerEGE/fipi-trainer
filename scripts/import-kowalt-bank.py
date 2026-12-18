@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
-"""Import the public FIPI task catalogue mirrored by KOWALT.
+"""Import task statements, source figures, answers and KOWALT worked solutions.
 
-Only task statements, source-hosted figures, identifiers and short answer values
-are imported. KOWALT's explanatory solution prose is not copied; our own
-step-by-step solutions are added separately after verification.
+Worked solutions and their embedded SVG diagrams are retained with source attribution;
+they are not represented as official FIPI explanations.
 """
 from __future__ import annotations
 
@@ -144,10 +143,13 @@ def parse_one(item):
         # images are genuine diagrams and are displayed below the statement.
         images = images[len(inline_text[slug.lower()]):]
     # Drop a wrapper heading if it is only the label "Условие".
-    for h in BeautifulSoup(condition_html, "html.parser").find_all(["h2", "h3", "h4"]):
+    parsed_condition = BeautifulSoup(condition_html, "html.parser")
+    for h in parsed_condition.find_all(["h2", "h3", "h4"]):
         if h.get_text(" ", strip=True).lower() == "условие":
             h.decompose()
-    condition_html = str(content)
+    # Keep prior inline-math replacements; do not overwrite them with the
+    # original parsed block (which would reintroduce raster formula fragments).
+    condition_html = str(parsed_condition)
 
     # Import the task-specific worked solution and final answer from KOWALT.
     # It is attributed to the source, not presented as an official FIPI explanation.
