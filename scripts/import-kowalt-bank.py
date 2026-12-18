@@ -128,6 +128,10 @@ def parse_one(item):
     # These are mathematical tokens, not task illustrations.
     inline_text = {
         "1dd37a": ["ABC", "AB", "3√2", "C", "135°"],
+        "5b3f1a": ["ABC", "DE", "AB", "DEBA"],
+        "b54d55": ["B", "ABC", "21°", "CD", "CM", "C"],
+        "a3fd10": ["tg α", "sin α = √26/26", "α ∈ (0; π/2)"],
+        "beb5e7": ["y = x√x − 6x + 3", "[0; 40]"],
         "f82962": ["y = (x + 5) · e^(x − 5)"],
     }
     if slug.lower() in inline_text:
