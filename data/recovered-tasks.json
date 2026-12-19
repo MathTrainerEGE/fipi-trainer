@@ -38,6 +38,21 @@
       "answer": "-24",
       "solution_html": "<div class=\"source-solution\"><ol><li>По графику функция f(x) = a√x проходит через точки (1; −4) и (4; −8), поэтому a = −4.</li><li>Тогда f(36) = −4√36 = −4·6 = −24.</li></ol><p class=\"solution__answer\">Ответ: <b>−24</b></p></div>",
       "solution_status": "решение восстановлено по числовым отметкам исходного графика KOWALT"
+    },
+    {
+      "qid": "713E60",
+      "fipi_id": "713E60",
+      "title": "Задание 2",
+      "task_numbers": [
+        2
+      ],
+      "condition_html": "<article class=\"task\" data-answer=\"20\" data-slot=\"2\" data-url=\"/matematika-profil/problem/713e60/\"><div class=\"sheet\"><p>Даны векторы <strong>a = (1; 3)</strong> и <strong>b = (3; −1)</strong>. Найдите длину вектора <strong>6a + 2b</strong>.</p></div><p class=\"condition-transcription\">Условие восстановлено по карточке задания 713E60 в открытом банке ФИПИ; исходная страница KOWALT при импорте вернула ошибку 403.</p></article>",
+      "images": [],
+      "answer": "20",
+      "solution_html": "<div class=\"source-solution\"><ol><li>Вычислим координаты: 6a + 2b = (6·1 + 2·3; 6·3 + 2·(−1)) = (12; 16).</li><li>Длина вектора равна √(12² + 16²) = √400 = 20.</li></ol><p class=\"solution__answer\">Ответ: <b>20</b></p></div>",
+      "source_url": "https://ege.kowalt.ru/matematika-profil/problem/713e60/",
+      "source_name": "KOWALT / открытый банк ФИПИ; условие сверено с карточками задания ФИПИ",
+      "solution_status": "условие восстановлено по совпадающим публикациям открытого банка; ответ вычислен"
     }
   ]
 }
