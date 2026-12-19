@@ -293,10 +293,16 @@ function render(){
        node.nodeValue=node.nodeValue
          .replace(/(^|[\\s([{])([A-Za-zА-Яа-яЁё])\\s+(?=\\S)/gu,'$1$2\\u00a0')
          .replace(/\\s+([,.;:!?])/gu,'\\u00a0$1');
-       // Punctuation may start a separate inline text node.
-       if(index>0 && /^[,.;:!?]/u.test(node.nodeValue)){
-         const previous=nodes[index-1];
-         previous.nodeValue=previous.nodeValue.replace(/[\\s\\u00a0]*$/u,'')+'\\u00a0';
+       // Bind punctuation even when HTML puts it in a separate inline text node.
+       const mark=node.nodeValue.match(/^([,.;:!?]+)/u);
+       if(mark){
+         for(let j=index-1;j>=0;j--){
+           const previous=nodes[j];
+           if(previous.nodeValue.trim()){
+             previous.nodeValue=previous.nodeValue.replace(/[\\s\\u00a0]*$/u,'')+'\\u00a0';
+             break;
+           }
+         }
        }
      });
    };
