@@ -59,7 +59,7 @@
   vertical-align:top!important;
   overflow-wrap:anywhere!important;
 }
-.math-readable{display:inline;white-space:normal;overflow-wrap:anywhere;font-family:inherit;font-weight:600;letter-spacing:0.01em}.condition .math-readable{font-size:1.02em;line-height:1.6}
+.math-readable{display:inline;white-space:normal;overflow-wrap:anywhere;font-family:Cambria,"Times New Roman",serif;font-weight:500;letter-spacing:0}.condition .math-readable{font-size:1.08em;line-height:1.6}.math-readable .math-script{display:inline-flex;align-items:baseline;white-space:nowrap}.math-readable sub,.math-readable sup{font-size:.68em;line-height:0;position:relative;vertical-align:baseline}.math-readable sub{bottom:-.22em}.math-readable sup{top:-.48em}.math-readable .math-fraction{display:inline-flex;vertical-align:middle;flex-direction:column;align-items:stretch;text-align:center;line-height:1.12;margin:0 .12em;white-space:nowrap}.math-readable .math-numerator{display:block;padding:0 .18em .08em;border-bottom:1px solid currentColor}.math-readable .math-denominator{display:block;padding:.08em .18em 0}.math-readable .math-root{display:inline-flex;align-items:flex-start;white-space:nowrap}.math-readable .math-radicand{border-top:1px solid currentColor;padding:0 .08em}.math-readable .math-root-degree{font-size:.55em;line-height:1;top:-.15em}
 .condition-transcription{
   margin:12px 0!important;
   padding:10px 12px!important;
@@ -102,22 +102,45 @@
   const solutionCount=all.filter(t=>String(t.solution_html||'').trim()).length; const unassignedCount=all.filter(t=>!(t.task_numbers||[]).length).length; const emptyCount=all.filter(t=>!String(t.condition_html||'').replace(/<[^>]*>/g,' ').replace(/&nbsp;|&#160;/g,' ').trim()&&!(t.images||[]).length).length; status.textContent='Источник: '+bank.source+'. Загружено карточек: '+all.length+'. Подробные решения: '+solutionCount+'. Без номера ЕГЭ: '+unassignedCount+'. Карточек без текста и рисунков: '+emptyCount+'.';
   render();
  }catch(error){const catalogs=[['1','Планиметрия',56],['2','Векторы',26],['3','Стереометрия',57],['4','Начала теории вероятностей',64],['5','Вероятности сложных событий',46],['6','Простейшие уравнения',54],['7','Вычисления и преобразования',58],['8','Производная и её применение',18],['9','Задачи с прикладным содержанием',58],['10','Текстовые задачи',62],['11','Графики функций',40],['12','Наибольшее и наименьшее значения функций',60],['13','Уравнения',59],['14','Стереометрическая задача',44],['15','Неравенства',40],['16','Экономическая задача',6],['17','Планиметрическая задача',46],['18','Задача с параметром',21],['19','Числа и их свойства',11]];const requested=new URLSearchParams(location.search).get('number');if(requested&&Number(requested)>=1&&Number(requested)<=19)num.value=requested;status.textContent='Не удалось загрузить локальную базу заданий. Ниже доступны ссылки на оригинальный каталог KOWALT; число карточек не подтверждено.';function renderCatalogs(){const selected=num.value==='all'?catalogs:catalogs.filter(x=>x[0]===num.value);count.textContent=(num.value==='all'?'1 145 карточек банка':selected[0][2]+' заданий · №'+num.value);list.innerHTML='<section class="panel"><h2>'+(num.value==='all'?'Все задания по номерам':'Задания №'+num.value)+'</h2><p class="muted">Здесь собраны задания по выбранному номеру.</p>'+selected.map(x=>'<article class="task"><h2>№'+x[0]+' · '+x[1]+' <span class="muted">('+x[2]+' заданий)</span></h2><a href="https://ege.kowalt.ru/matematika-profil/zadanie-'+x[0]+'/" target="_blank" rel="noopener">Открыть все задания №'+x[0]+' ↗</a></article>').join('')+'<p><a href="https://ege.kowalt.ru/matematika-profil/bank/" target="_blank" rel="noopener">Все задания в каталоге KOWALT ↗</a></p></section>';}renderCatalogs();num.addEventListener('change',renderCatalogs);return;}
- function mathNodeText(node){
-  if(!node)return '';
-  const tag=String(node.localName||'').toLowerCase();
-  const kids=()=>Array.from(node.children||[]).map(mathNodeText).join('');
-  if(tag==='annotation'||tag==='annotation-xml'||tag==='semantics')return kids();
-  if(tag==='mn'||tag==='mi'||tag==='mtext'||tag==='ms')return node.textContent||'';
-  if(tag==='mo'){const v=(node.textContent||'').trim();return ({'−':' − ','-':' − ','+':' + ','=':' = ','×':' · ','·':' · ','÷':' / ','≤':' ≤ ','≥':' ≥ ','≠':' ≠ ','∈':' ∈ '})[v]??v;}
-  if(tag==='mfrac'){const c=Array.from(node.children);return '('+mathNodeText(c[0])+')/('+mathNodeText(c[1])+')';}
-  if(tag==='msqrt')return '√('+kids()+')';
-  if(tag==='mroot'){const c=Array.from(node.children);return 'корень '+mathNodeText(c[1])+' степени из ('+mathNodeText(c[0])+')';}
-  if(tag==='msup'){const c=Array.from(node.children);return mathNodeText(c[0])+'^('+mathNodeText(c[1])+')';}
-  if(tag==='msub'){const c=Array.from(node.children);return mathNodeText(c[0])+'_'+mathNodeText(c[1]);}
-  if(tag==='msubsup'){const c=Array.from(node.children);return mathNodeText(c[0])+'_'+mathNodeText(c[1])+'^('+mathNodeText(c[2])+')';}
-  if(tag==='mfenced')return '('+kids()+')';
-  if(tag==='mspace')return ' ';
-  return kids()||node.textContent||'';
+ function mathNodeElement(node){
+  const tag=String(node?.localName||'').toLowerCase();
+  const children=Array.from(node?.children||[]);
+  const make=(name,cls)=>{const el=document.createElement(name);if(cls)el.className=cls;return el;};
+  const append=(parent,child)=>{if(child)parent.appendChild(mathNodeElement(child));};
+  if(tag==='annotation'||tag==='annotation-xml')return document.createDocumentFragment();
+  if(tag==='mn'||tag==='mi'||tag==='mtext'||tag==='ms'||tag==='mo'){
+    const span=make('span','math-atom');
+    const value=(node.textContent||'');
+    span.textContent=tag==='mo'?(({ '-':'−','×':'·','÷':'/' })[value.trim()]||value):value;
+    return span;
+  }
+  if(tag==='mfrac'){
+    const frac=make('span','math-fraction');
+    const num=make('span','math-numerator'),den=make('span','math-denominator');
+    append(num,children[0]);append(den,children[1]);frac.append(num,den);return frac;
+  }
+  if(tag==='msup'||tag==='msub'||tag==='msubsup'){
+    const script=make('span','math-script');append(script,children[0]);
+    if(tag==='msub'||tag==='msubsup'){const sub=make('sub','math-sub');append(sub,children[1]);script.appendChild(sub);}
+    if(tag==='msup'||tag==='msubsup'){const sup=make('sup','math-sup');append(sup,children[tag==='msubsup'?2:1]);script.appendChild(sup);}
+    return script;
+  }
+  if(tag==='msqrt'||tag==='mroot'){
+    const root=make('span','math-root');root.appendChild(document.createTextNode('√'));
+    const body=make('span','math-radicand');append(body,children[0]);root.appendChild(body);
+    if(tag==='mroot'&&children[1]){const degree=make('sup','math-root-degree');append(degree,children[1]);root.insertBefore(degree,body);}
+    return root;
+  }
+  const span=make('span',tag==='mfrac'?'math-fraction':'');
+  if(tag==='mfenced'){span.appendChild(document.createTextNode('('));}
+  if(tag==='semantics'){
+    const mathChild=children.find(x=>String(x.localName).toLowerCase()!=='annotation'&&String(x.localName).toLowerCase()!=='annotation-xml');
+    append(span,mathChild);
+  }else children.forEach(child=>append(span,child));
+  if(tag==='mfenced')span.appendChild(document.createTextNode(')'));
+  if(tag==='mspace')span.appendChild(document.createTextNode(' '));
+  if(!children.length&&!['mspace','annotation'].includes(tag))span.textContent=node?.textContent||'';
+  return span;
 }
 function render(){
   const n=num.value,q=search.value.trim().toLocaleLowerCase('ru');
@@ -132,7 +155,7 @@ function render(){
    const condition=document.createElement('div');condition.className='condition';let conditionHtml=String(t.condition_html||'').trim();conditionHtml=conditionHtml.replace(/^\s*<article\b[^>]*>/i,'').replace(/<\/article>\s*$/i,'');if(String(t.qid||'').toUpperCase()==='697AC9')conditionHtml=conditionHtml.replace(/бо<math\b[^>]*>[\s\S]*?<mi>�<\/mi>[\s\S]*?<\/math>ьшую/i,'большую').replace(/бо\s*�\s*ьшую/iu,'большую');condition.innerHTML=conditionHtml;
    // Convert MathML to a readable text fallback. This prevents blank formula slots on mobile browsers
    // that fail to lay out MathML from imported source pages.
-   condition.querySelectorAll('math').forEach(math=>{const fallback=document.createElement('span');fallback.className='math-readable';fallback.setAttribute('role','math');fallback.textContent=mathNodeText(math).replace(/\\s+/g,' ').trim();math.replaceWith(fallback);});
+   condition.querySelectorAll('math').forEach(math=>{const fallback=document.createElement('span');fallback.className='math-readable';fallback.setAttribute('role','math');const rendered=mathNodeElement(math);if(rendered)fallback.appendChild(rendered);math.replaceWith(fallback);});
    condition.querySelectorAll('.task__head,.verification,.task__note,.note,.task__solve,.task__tools,.task__done,.task__report').forEach(node=>node.remove());
    // Remove empty source placeholders that create large blank gaps on mobile.
    condition.querySelectorAll('.sheet p').forEach(p=>{if(!p.textContent.trim()&&!p.querySelector('math,img,svg'))p.remove();});
