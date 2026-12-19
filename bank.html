@@ -175,6 +175,26 @@
   height:auto!important;
 }
 
+
+/* Wrap text only between complete words; never split a word or syllable. */
+.condition,
+.condition .sheet,
+.condition .sheet p,
+.condition .sheet td,
+.solution,
+.solution p,
+.solution li,
+.solution .solution__body{
+  overflow-wrap:normal!important;
+  word-break:normal!important;
+  hyphens:none!important;
+  -webkit-hyphens:none!important;
+}
+.condition .sheet p,
+.solution p,
+.solution li{
+  white-space:normal!important;
+}
 </style></head><body><main>
 <header><a class="btn" href="./index.html">← Главная</a><a class="btn" href="https://ege.kowalt.ru/matematika-profil/" target="_blank" rel="noopener">Каталог KOWALT ↗</a></header>
 <div class="muted">Источник заданий: KOWALT · профильная математика</div><h1>Каталог заданий №1–19</h1>
