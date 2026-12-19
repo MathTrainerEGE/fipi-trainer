@@ -107,15 +107,20 @@
 }
 
 
-/* Consistent full-width condition text: no syllable splitting or source color fragments. */
-.condition .sheet span{width:auto!important;max-width:100%!important;}
+/* Consistent full-width condition text: justify paragraphs without splitting words,
+   and normalize source colors (including punctuation) throughout each condition. */
 .condition,
-.condition .sheet,
+.condition .sheet{
+  display:block!important;
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  box-sizing:border-box!important;
+}
 .condition .sheet table,
 .condition .sheet tbody,
 .condition .sheet tr,
 .condition .sheet td,
-.condition .sheet p,
 .condition .sheet div{
   width:100%!important;
   max-width:100%!important;
@@ -123,10 +128,16 @@
   box-sizing:border-box!important;
 }
 .condition .sheet p{
+  display:block!important;
+  width:100%!important;
+  max-width:100%!important;
+  margin:10px 0!important;
   text-align:justify!important;
-  text-justify:inter-word;
+  text-justify:inter-word!important;
+  text-align-last:auto!important;
+  white-space:normal!important;
   overflow-wrap:normal!important;
-  word-break:normal!important;
+  word-break:keep-all!important;
   hyphens:none!important;
 }
 .condition .sheet p[align="center"],
@@ -139,9 +150,18 @@
 .condition .sheet *::after{
   color:#f4f7fc!important;
   hyphens:none!important;
-  word-break:normal!important;
+  word-break:keep-all!important;
 }
 .condition .sheet a{color:#a9cbff!important;}
+.condition .sheet span,
+.condition .sheet font,
+.condition .sheet b,
+.condition .sheet strong,
+.condition .sheet i,
+.condition .sheet em{
+  font-size:inherit;
+  letter-spacing:normal!important;
+}
 .condition .sheet math,
 .condition .sheet .math-readable,
 .condition .sheet mjx-container{
