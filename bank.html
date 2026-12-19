@@ -265,6 +265,17 @@ function render(){
      if(src){const img=document.createElement('img');img.className='inline-math';img.loading='lazy';img.src=src.startsWith('/')?'https://ege.kowalt.ru'+src:src;img.alt='Математическое обозначение';img.onerror=()=>{if(!img.dataset.pngFallback&&/\.webp(?:\?|$)/i.test(img.src)){img.dataset.pngFallback='1';img.src=img.src.replace(/\.webp(?=\?|$)/i,'.png');return;}img.alt='Формула или обозначение из оригинального условия не загрузились. Откройте оригинал задания KOWALT по ссылке ниже.';img.classList.add('image-error');};node.replaceWith(img);}else{const fallback=document.createElement('span');fallback.className='image-error';fallback.textContent='[обозначение не загружено]';node.replaceWith(fallback);}
    });
    if(!condition.textContent.trim()&&!condition.querySelector('img,svg,math')){const missing=document.createElement('p');missing.className='condition-missing';missing.textContent='В выгрузке KOWALT отсутствует текст условия. Откройте оригинал задания по ссылке ниже.';condition.appendChild(missing);}
+   // Keep one-letter words/variables with the following word and punctuation attached.
+   const keepTokensTogether=(root)=>{
+     const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+     const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+     nodes.forEach(node=>{
+       node.nodeValue=node.nodeValue
+         .replace(/([A-Za-zА-Яа-яЁё])\s+(?=\S)/gu,'$1\u00a0')
+         .replace(/\s+([,.;:!?])/gu,'$1');
+     });
+   };
+   keepTokensTogether(condition);
    article.appendChild(condition);
    (t.images||[]).slice(replacedGlyphCount).forEach(pic=>{const img=document.createElement('img');img.className='figure';img.loading='lazy';img.src=pic.src;img.alt=pic.alt||'Иллюстрация к заданию';img.onerror=()=>{if(!img.dataset.fallback){img.dataset.fallback='1';img.src='https://ege.kowalt.ru'+String(pic.src||'').replace(/^\.\//,'/').replace(/^\.\./,'');}else{img.alt='Иллюстрация к условию не загрузилась. Откройте оригинал задания KOWALT по ссылке ниже.';img.classList.add('image-error');}};article.appendChild(img);});
    // Interval/set answers (with or without an explicit variable) are not single-number answers.
@@ -296,6 +307,7 @@ function render(){
      punctuationNodes.forEach(node=>{
        node.nodeValue=node.nodeValue.replace(/,\s*(?=[A-Za-zΑ-ω][A-Za-z0-9₀-₉_⁰-⁹]*\s*=)/gu,'; ');
      });
+     keepTokensTogether(solution);
    }
    else{const pending=document.createElement('p');pending.className='solution-pending';pending.textContent='Подробное решение для этой задачи ещё готовится и будет добавлено после проверки.';solution.appendChild(pending);}
    // Render the source's math markup with KaTeX; preserve embedded SVG graphs/diagrams.
