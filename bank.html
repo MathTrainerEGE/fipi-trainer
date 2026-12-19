@@ -289,11 +289,15 @@ function render(){
    const keepTokensTogether=(root)=>{
      const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
      const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
-     nodes.forEach(node=>{
+     nodes.forEach((node,index)=>{
        node.nodeValue=node.nodeValue
-         .replace(/(^|[\s([{])([A-Za-zА-Яа-яЁё])\s+(?=\S)/gu,'$1$2\u00a0')
-         .replace(/\s+([,.;:!?])/gu,'\u00a0$1')
-         .replace(/^([,.;:!?])/gu,'\u00a0$1');
+         .replace(/(^|[\\s([{])([A-Za-zА-Яа-яЁё])\\s+(?=\\S)/gu,'$1$2\\u00a0')
+         .replace(/\\s+([,.;:!?])/gu,'\\u00a0$1');
+       // Punctuation may start a separate inline text node.
+       if(index>0 && /^[,.;:!?]/u.test(node.nodeValue)){
+         const previous=nodes[index-1];
+         previous.nodeValue=previous.nodeValue.replace(/[\\s\\u00a0]*$/u,'')+'\\u00a0';
+       }
      });
    };
    keepTokensTogether(condition);
