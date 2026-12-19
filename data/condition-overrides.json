@@ -9,11 +9,11 @@
     ]
   },
   "20970C": {
-    "condition_html": "<div class=\"sheet\"><p>Найдите точку максимума функции <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>y</mi><mo>=</mo><mo>(</mo><mi>x</mi><mo>+</mo><mn>3</mn><mo>)</mo><msup><mi>e</mi><mrow><mn>3</mn><mo>−</mo><mi>x</mi></mrow></msup></mrow></math>.</p></div>",
+    "condition_html": "<div class=\"sheet\"><p>Найдите точку максимума функции:</p><p><strong>y = (x + 3) · e<sup>3 − x</sup>.</strong></p><p>Показатель степени: 3 − x.</p></div>",
     "images": []
   },
   "56CF6E": {
-    "condition_html": "<div class=\"sheet\"><p>Найдите точку максимума функции <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>y</mi><mo>=</mo><mo>(</mo><mn>4</mn><mo>−</mo><mi>x</mi><mo>)</mo><msup><mi>e</mi><mrow><mi>x</mi><mo>−</mo><mn>4</mn></mrow></msup></mrow></math>.</p></div>",
+    "condition_html": "<div class=\"sheet\"><p>Найдите точку максимума функции:</p><p><strong>y = (4 − x) · e<sup>x − 4</sup>.</strong></p><p>Показатель степени: x − 4.</p></div>",
     "images": []
   },
   "598EC6": {
