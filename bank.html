@@ -106,6 +106,55 @@
   margin-right:auto!important;
 }
 
+
+/* Consistent full-width condition text: no syllable splitting or source color fragments. */
+.condition,
+.condition .sheet,
+.condition .sheet table,
+.condition .sheet tbody,
+.condition .sheet tr,
+.condition .sheet td,
+.condition .sheet p,
+.condition .sheet div,
+.condition .sheet span{
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  box-sizing:border-box!important;
+}
+.condition .sheet p{
+  text-align:justify!important;
+  text-justify:inter-word;
+  overflow-wrap:normal!important;
+  word-break:normal!important;
+  hyphens:none!important;
+}
+.condition .sheet p[align="center"],
+.condition .sheet p[style*="text-align: center"],
+.condition .sheet p[style*="text-align:center"]{
+  text-align:center!important;
+}
+.condition .sheet *,
+.condition .sheet *::before,
+.condition .sheet *::after{
+  color:#f4f7fc!important;
+  hyphens:none!important;
+  word-break:normal!important;
+}
+.condition .sheet a{color:#a9cbff!important;}
+.condition .sheet math,
+.condition .sheet .math-readable,
+.condition .sheet mjx-container{
+  overflow-wrap:normal!important;
+  word-break:normal!important;
+  hyphens:none!important;
+}
+.condition .sheet img,
+.condition .sheet picture{
+  max-width:100%!important;
+  height:auto!important;
+}
+
 </style></head><body><main>
 <header><a class="btn" href="./index.html">← Главная</a><a class="btn" href="https://ege.kowalt.ru/matematika-profil/" target="_blank" rel="noopener">Каталог KOWALT ↗</a></header>
 <div class="muted">Источник заданий: KOWALT · профильная математика</div><h1>Каталог заданий №1–19</h1>
