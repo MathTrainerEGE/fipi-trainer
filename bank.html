@@ -191,7 +191,16 @@ function render(){
    const solutionWrap=document.createElement('div');solutionWrap.className='solution-wrap';
    const solutionToggle=document.createElement('button');solutionToggle.type='button';solutionToggle.className='solution-toggle';solutionToggle.textContent='Решение и ответ';solutionToggle.setAttribute('aria-expanded','false');
    const solution=document.createElement('section');solution.className='solution';solution.hidden=true;
-   if(t.solution_html){solution.innerHTML=t.solution_html;}
+   if(t.solution_html){
+     solution.innerHTML=t.solution_html;
+     // In solution lists, separate consecutive variable assignments with semicolons;
+     // decimal commas (for example 5,8) remain unchanged.
+     const punctuationWalker=document.createTreeWalker(solution,NodeFilter.SHOW_TEXT);
+     const punctuationNodes=[];while(punctuationWalker.nextNode())punctuationNodes.push(punctuationWalker.currentNode);
+     punctuationNodes.forEach(node=>{
+       node.nodeValue=node.nodeValue.replace(/,\s*(?=[A-Za-zΑ-ω][A-Za-z0-9₀-₉_⁰-⁹]*\s*=)/gu,'; ');
+     });
+   }
    else{const pending=document.createElement('p');pending.className='solution-pending';pending.textContent='Подробное решение для этой задачи ещё готовится и будет добавлено после проверки.';solution.appendChild(pending);}
    // Render the source's math markup with KaTeX; preserve embedded SVG graphs/diagrams.
    const renderMath=()=>{if(typeof renderMathInElement==='function')renderMathInElement(solution,{delimiters:[{left:'$',right:'$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});};
