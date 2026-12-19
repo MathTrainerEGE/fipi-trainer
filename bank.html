@@ -271,7 +271,7 @@ function render(){
      const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
      nodes.forEach(node=>{
        node.nodeValue=node.nodeValue
-         .replace(/([A-Za-zА-Яа-яЁё])\s+(?=\S)/gu,'$1\u00a0')
+         .replace(/(^|[\s([{])([A-Za-zА-Яа-яЁё])\s+(?=\S)/gu,'$1$2\u00a0')
          .replace(/\s+([,.;:!?])/gu,'$1');
      });
    };
